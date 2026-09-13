@@ -14,12 +14,12 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service â€” Cut Engine',
+  title: 'Terms of Service — Cut Engine',
   description:
     'Terms governing access to and use of Cut Engine, including its YouTube publishing and analytics features.',
   alternates: { canonical: 'https://www.baxhen.com/cut-engine/terms' },
   openGraph: {
-    title: 'Terms of Service â€” Cut Engine',
+    title: 'Terms of Service — Cut Engine',
     description: 'Terms for using Cut Engine with your YouTube channel.',
     type: 'website',
     url: 'https://www.baxhen.com/cut-engine/terms',
@@ -136,7 +136,7 @@ export default function CutEngineTermsPage() {
                 className="text-xs font-bold uppercase tracking-[0.22em]"
                 style={{ color: colors.cyan }}
               >
-                Cut Engine Â· Legal
+                Cut Engine · Legal
               </span>
               <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">
                 Terms of Service
@@ -204,7 +204,7 @@ export default function CutEngineTermsPage() {
               <TermsCard>
                 <p className="leading-7" style={{ color: colors.muted }}>
                   These Terms of Service form an agreement between you and Baxhen Consulting Group
-                  Lda. (â€œBaxhenâ€, â€œweâ€, â€œusâ€, or â€œourâ€), the developer and operator of Cut Engine.
+                  Lda. (“Baxhen”, “we”, “us”, or “our”), the developer and operator of Cut Engine.
                   By accessing or using Cut Engine, you agree to these terms and our{' '}
                   <Link
                     href="/cut-engine/privacy"
@@ -492,7 +492,7 @@ export default function CutEngineTermsPage() {
               </SectionHeading>
               <TermsCard>
                 <p className="text-sm leading-6" style={{ color: colors.muted }}>
-                  To the extent permitted by law, Cut Engine is provided â€œas isâ€ and â€œas availableâ€.
+                  To the extent permitted by law, Cut Engine is provided “as is” and “as available”.
                   Baxhen disclaims implied warranties of merchantability, fitness for a particular
                   purpose, and non-infringement. We do not warrant that every upload, scheduled
                   action, metadata update, or analytics request will complete successfully.
@@ -560,7 +560,7 @@ export default function CutEngineTermsPage() {
           <div>
             <p className="font-semibold">Cut Engine by Baxhen</p>
             <p className="mt-1 text-xs" style={{ color: colors.muted }}>
-              Â© 2026 Baxhen Consulting Group Lda.
+              © 2026 Baxhen Consulting Group Lda.
             </p>
           </div>
           <div className="flex flex-wrap gap-5 text-xs" style={{ color: colors.muted }}>

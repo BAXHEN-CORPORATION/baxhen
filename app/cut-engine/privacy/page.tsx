@@ -15,12 +15,12 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy â€” Cut Engine',
+  title: 'Privacy Policy — Cut Engine',
   description:
     'How Cut Engine accesses, uses, stores, shares, and deletes Google and YouTube user data.',
   alternates: { canonical: 'https://www.baxhen.com/cut-engine/privacy' },
   openGraph: {
-    title: 'Privacy Policy â€” Cut Engine',
+    title: 'Privacy Policy — Cut Engine',
     description: 'How Cut Engine handles Google Account and YouTube channel data.',
     type: 'website',
     url: 'https://www.baxhen.com/cut-engine/privacy',
@@ -158,7 +158,7 @@ export default function CutEnginePrivacyPage() {
                 className="text-xs font-bold uppercase tracking-[0.22em]"
                 style={{ color: colors.cyan }}
               >
-                Cut Engine Â· Privacy & data
+                Cut Engine · Privacy & data
               </span>
               <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">
                 Privacy Policy
@@ -227,8 +227,8 @@ export default function CutEnginePrivacyPage() {
               <PolicyCard>
                 <p className="leading-7" style={{ color: colors.muted }}>
                   This policy applies to <strong style={{ color: colors.text }}>Cut Engine</strong>,
-                  a product developed and operated by Baxhen Consulting Group Lda. (â€œBaxhenâ€, â€œweâ€,
-                  â€œusâ€, or â€œourâ€). It applies when you use Cut Engine, connect a Google Account or
+                  a product developed and operated by Baxhen Consulting Group Lda. (“Baxhen”, “we”,
+                  “us”, or “our”). It applies when you use Cut Engine, connect a Google Account or
                   YouTube channel, publish content, or view analytics.
                 </p>
                 <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-2">
@@ -406,7 +406,7 @@ export default function CutEnginePrivacyPage() {
                   className="mt-6 border-t pt-6 text-sm font-medium leading-6"
                   style={{ borderColor: colors.border, color: colors.cyan }}
                 >
-                  Cut Engineâ€™s use and transfer of information received from Google APIs adheres to
+                  Cut Engine’s use and transfer of information received from Google APIs adheres to
                   the{' '}
                   <a
                     className="underline underline-offset-4"
@@ -469,7 +469,7 @@ export default function CutEnginePrivacyPage() {
                   <div>
                     <h3 className="font-semibold">Revoke Google access</h3>
                     <p className="mt-2 text-sm leading-6" style={{ color: colors.muted }}>
-                      You can revoke Cut Engineâ€™s authorization at any time from your Google Account
+                      You can revoke Cut Engine’s authorization at any time from your Google Account
                       permissions page. Revocation prevents new access but does not by itself delete
                       data already stored by Cut Engine.
                     </p>
@@ -529,7 +529,7 @@ export default function CutEnginePrivacyPage() {
                     >
                       YouTube Terms of Service
                     </a>
-                    . Googleâ€™s own handling of your information is described in the{' '}
+                    . Google’s own handling of your information is described in the{' '}
                     <a
                       className="underline underline-offset-4"
                       href="https://policies.google.com/privacy"
@@ -561,7 +561,7 @@ export default function CutEnginePrivacyPage() {
           <div>
             <p className="font-semibold">Cut Engine by Baxhen</p>
             <p className="mt-1 text-xs" style={{ color: colors.muted }}>
-              Â© 2026 Baxhen Consulting Group Lda.
+              © 2026 Baxhen Consulting Group Lda.
             </p>
           </div>
           <div className="flex flex-wrap gap-5 text-xs" style={{ color: colors.muted }}>
