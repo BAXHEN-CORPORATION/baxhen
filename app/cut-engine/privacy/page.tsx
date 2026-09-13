@@ -227,9 +227,10 @@ export default function CutEnginePrivacyPage() {
               <PolicyCard>
                 <p className="leading-7" style={{ color: colors.muted }}>
                   This policy applies to <strong style={{ color: colors.text }}>Cut Engine</strong>,
-                  a product developed and operated by Baxhen Consulting Group Lda. (“Baxhen”, “we”,
-                  “us”, or “our”). It applies when you use Cut Engine, connect a Google Account or
-                  YouTube channel, publish content, or view analytics.
+                  a product developed and operated under the trade name Baxhen Corporation by
+                  LEONARDO REBOUCAS BATISTA &amp; CIA LTDA (“Baxhen”, “we”, “us”, or “our”). It
+                  applies when you use Cut Engine, connect a Google Account or YouTube channel,
+                  publish content, or view analytics.
                 </p>
                 <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-2">
                   <div>
@@ -239,15 +240,15 @@ export default function CutEnginePrivacyPage() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-semibold">Developer and controller</dt>
+                    <dt className="font-semibold">Legal entity, developer, and controller</dt>
                     <dd className="mt-1" style={{ color: colors.muted }}>
-                      Baxhen Consulting Group Lda.
+                      LEONARDO REBOUCAS BATISTA &amp; CIA LTDA
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-semibold">Location</dt>
+                    <dt className="font-semibold">Trade name</dt>
                     <dd className="mt-1" style={{ color: colors.muted }}>
-                      Lisbon, Portugal
+                      Baxhen Corporation
                     </dd>
                   </div>
                   <div>
@@ -561,7 +562,7 @@ export default function CutEnginePrivacyPage() {
           <div>
             <p className="font-semibold">Cut Engine by Baxhen</p>
             <p className="mt-1 text-xs" style={{ color: colors.muted }}>
-              © 2026 Baxhen Consulting Group Lda.
+              © 2026 LEONARDO REBOUCAS BATISTA &amp; CIA LTDA. Baxhen Corporation is a trade name.
             </p>
           </div>
           <div className="flex flex-wrap gap-5 text-xs" style={{ color: colors.muted }}>

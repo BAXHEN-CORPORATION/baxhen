@@ -203,9 +203,10 @@ export default function CutEngineTermsPage() {
               </SectionHeading>
               <TermsCard>
                 <p className="leading-7" style={{ color: colors.muted }}>
-                  These Terms of Service form an agreement between you and Baxhen Consulting Group
-                  Lda. (“Baxhen”, “we”, “us”, or “our”), the developer and operator of Cut Engine.
-                  By accessing or using Cut Engine, you agree to these terms and our{' '}
+                  These Terms of Service form an agreement between you and LEONARDO REBOUCAS
+                  BATISTA &amp; CIA LTDA, operating under the trade name Baxhen Corporation (“Baxhen”,
+                  “we”, “us”, or “our”), the developer and operator of Cut Engine. By accessing or
+                  using Cut Engine, you agree to these terms and our{' '}
                   <Link
                     href="/cut-engine/privacy"
                     className="underline underline-offset-4"
@@ -517,9 +518,10 @@ export default function CutEngineTermsPage() {
                   style={{ color: colors.muted }}
                 >
                   <p>
-                    These terms are governed by Portuguese law, without prejudice to mandatory
-                    consumer protections that apply where you live. Where legally permitted, courts
-                    in Lisbon, Portugal will have jurisdiction over disputes.
+                    These terms are governed by the laws applicable to LEONARDO REBOUCAS BATISTA
+                    &amp; CIA LTDA, without prejudice to mandatory consumer protections that apply
+                    where you live. Disputes will be submitted to the courts with jurisdiction under
+                    applicable law.
                   </p>
                   <p>
                     If one provision is unenforceable, the remaining provisions stay effective.
@@ -560,7 +562,7 @@ export default function CutEngineTermsPage() {
           <div>
             <p className="font-semibold">Cut Engine by Baxhen</p>
             <p className="mt-1 text-xs" style={{ color: colors.muted }}>
-              © 2026 Baxhen Consulting Group Lda.
+              © 2026 LEONARDO REBOUCAS BATISTA &amp; CIA LTDA. Baxhen Corporation is a trade name.
             </p>
           </div>
           <div className="flex flex-wrap gap-5 text-xs" style={{ color: colors.muted }}>
