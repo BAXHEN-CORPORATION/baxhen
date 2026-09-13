@@ -15,13 +15,13 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Cut Engine',
+  title: 'Privacy Policy — Baxhen Cut Engine',
   description:
-    'How Cut Engine accesses, uses, stores, shares, and deletes Google and YouTube user data.',
+    'How Baxhen Cut Engine accesses, uses, stores, shares, and deletes Google and YouTube user data.',
   alternates: { canonical: 'https://www.baxhen.com/cut-engine/privacy' },
   openGraph: {
-    title: 'Privacy Policy — Cut Engine',
-    description: 'How Cut Engine handles Google Account and YouTube channel data.',
+    title: 'Privacy Policy — Baxhen Cut Engine',
+    description: 'How Baxhen Cut Engine handles Google Account and YouTube channel data.',
     type: 'website',
     url: 'https://www.baxhen.com/cut-engine/privacy',
   },
@@ -129,7 +129,7 @@ export default function CutEnginePrivacyPage() {
               className="rounded-full border px-3 py-1 text-xs font-semibold tracking-wide"
               style={{ borderColor: colors.border, color: colors.muted }}
             >
-              Cut Engine
+              Baxhen Cut Engine
             </span>
           </Link>
           <a
@@ -158,7 +158,7 @@ export default function CutEnginePrivacyPage() {
                 className="text-xs font-bold uppercase tracking-[0.22em]"
                 style={{ color: colors.cyan }}
               >
-                Cut Engine · Privacy & data
+                Baxhen Cut Engine · Privacy & data
               </span>
               <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">
                 Privacy Policy
@@ -167,7 +167,7 @@ export default function CutEnginePrivacyPage() {
                 className="mx-auto mt-6 max-w-2xl text-base leading-7 md:text-lg"
                 style={{ color: colors.muted }}
               >
-                Cut Engine helps YouTube channel owners publish videos and understand channel
+                Baxhen Cut Engine helps YouTube channel owners publish videos and understand channel
                 performance. This policy explains exactly how the product handles Google and YouTube
                 user data.
               </p>
@@ -226,8 +226,9 @@ export default function CutEnginePrivacyPage() {
               </SectionHeading>
               <PolicyCard>
                 <p className="leading-7" style={{ color: colors.muted }}>
-                  This policy applies to <strong style={{ color: colors.text }}>Cut Engine</strong>,
-                  a product developed and operated under the trade name Baxhen Corporation by
+                  This policy applies to{' '}
+                  <strong style={{ color: colors.text }}>Baxhen Cut Engine</strong> (“Cut Engine”), a
+                  product developed and operated under the trade name Baxhen Corporation by
                   LEONARDO REBOUCAS BATISTA &amp; CIA LTDA (“Baxhen”, “we”, “us”, or “our”). It
                   applies when you use Cut Engine, connect a Google Account or YouTube channel,
                   publish content, or view analytics.
@@ -236,7 +237,7 @@ export default function CutEnginePrivacyPage() {
                   <div>
                     <dt className="font-semibold">Product</dt>
                     <dd className="mt-1" style={{ color: colors.muted }}>
-                      Cut Engine
+                      Baxhen Cut Engine
                     </dd>
                   </div>
                   <div>
@@ -560,7 +561,7 @@ export default function CutEnginePrivacyPage() {
       >
         <div className="mx-auto flex max-w-7xl flex-col gap-5 text-sm md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="font-semibold">Cut Engine by Baxhen</p>
+            <p className="font-semibold">Baxhen Cut Engine</p>
             <p className="mt-1 text-xs" style={{ color: colors.muted }}>
               © 2026 LEONARDO REBOUCAS BATISTA &amp; CIA LTDA. Baxhen Corporation is a trade name.
             </p>

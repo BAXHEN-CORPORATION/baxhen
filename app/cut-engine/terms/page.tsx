@@ -14,13 +14,13 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — Cut Engine',
+  title: 'Terms of Service — Baxhen Cut Engine',
   description:
-    'Terms governing access to and use of Cut Engine, including its YouTube publishing and analytics features.',
+    'Terms governing access to and use of Baxhen Cut Engine, including its YouTube publishing and analytics features.',
   alternates: { canonical: 'https://www.baxhen.com/cut-engine/terms' },
   openGraph: {
-    title: 'Terms of Service — Cut Engine',
-    description: 'Terms for using Cut Engine with your YouTube channel.',
+    title: 'Terms of Service — Baxhen Cut Engine',
+    description: 'Terms for using Baxhen Cut Engine with your YouTube channel.',
     type: 'website',
     url: 'https://www.baxhen.com/cut-engine/terms',
   },
@@ -107,7 +107,7 @@ export default function CutEngineTermsPage() {
               className="rounded-full border px-3 py-1 text-xs font-semibold tracking-wide"
               style={{ borderColor: colors.border, color: colors.muted }}
             >
-              Cut Engine
+              Baxhen Cut Engine
             </span>
           </Link>
           <a
@@ -136,7 +136,7 @@ export default function CutEngineTermsPage() {
                 className="text-xs font-bold uppercase tracking-[0.22em]"
                 style={{ color: colors.cyan }}
               >
-                Cut Engine · Legal
+                Baxhen Cut Engine · Legal
               </span>
               <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">
                 Terms of Service
@@ -145,7 +145,7 @@ export default function CutEngineTermsPage() {
                 className="mx-auto mt-6 max-w-2xl text-base leading-7 md:text-lg"
                 style={{ color: colors.muted }}
               >
-                These terms govern your use of Cut Engine to publish and manage YouTube videos and
+                These terms govern your use of Baxhen Cut Engine to publish and manage YouTube videos and
                 view analytics for channels you are authorized to operate.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -205,8 +205,8 @@ export default function CutEngineTermsPage() {
                 <p className="leading-7" style={{ color: colors.muted }}>
                   These Terms of Service form an agreement between you and LEONARDO REBOUCAS
                   BATISTA &amp; CIA LTDA, operating under the trade name Baxhen Corporation (“Baxhen”,
-                  “we”, “us”, or “our”), the developer and operator of Cut Engine. By accessing or
-                  using Cut Engine, you agree to these terms and our{' '}
+                  “we”, “us”, or “our”), the developer and operator of Baxhen Cut Engine (“Cut
+                  Engine”). By accessing or using Cut Engine, you agree to these terms and our{' '}
                   <Link
                     href="/cut-engine/privacy"
                     className="underline underline-offset-4"
@@ -560,7 +560,7 @@ export default function CutEngineTermsPage() {
       >
         <div className="mx-auto flex max-w-7xl flex-col gap-5 text-sm md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="font-semibold">Cut Engine by Baxhen</p>
+            <p className="font-semibold">Baxhen Cut Engine</p>
             <p className="mt-1 text-xs" style={{ color: colors.muted }}>
               © 2026 LEONARDO REBOUCAS BATISTA &amp; CIA LTDA. Baxhen Corporation is a trade name.
             </p>

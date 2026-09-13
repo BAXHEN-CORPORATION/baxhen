@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title description">
+  <title id="title">Baxhen Cut Engine logo</title>
+  <desc id="description">A cyan C-shaped editing track surrounding a three-line engine mark.</desc>
+  <defs>
+    <linearGradient id="surface" x1="18" y1="12" x2="102" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#13242b"/>
+      <stop offset="1" stop-color="#071014"/>
+    </linearGradient>
+    <linearGradient id="electric" x1="24" y1="24" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8eeaff"/>
+      <stop offset="0.55" stop-color="#00d4ff"/>
+      <stop offset="1" stop-color="#3c7dff"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#surface)"/>
+  <rect x="1" y="1" width="118" height="118" rx="27" fill="none" stroke="#27404a" stroke-width="2"/>
+  <path d="M86 31A39 39 0 1 0 86 89" fill="none" stroke="url(#electric)" stroke-width="11" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M54 43H84M54 60H76M54 77H84" fill="none" stroke="#dff8ff" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="92" cy="31" r="4" fill="#00d4ff"/>
+  <circle cx="92" cy="89" r="4" fill="#3c7dff"/>
+</svg>
