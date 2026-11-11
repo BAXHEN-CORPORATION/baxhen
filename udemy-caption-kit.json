@@ -1,0 +1,12 @@
+{
+  "productId": "PROD-20261111-acddd015",
+  "publicUrl": "https://www.baxhen.com/udemy-caption-kit",
+  "backendUrl": "https://websites.baxhen.com/udemy-caption-kit",
+  "implementation": "next.config.ts forwards root and English alias to the backend's explicit index.html asset; child paths go to the same backend. The explicit HTML target avoids a loop between Netlify's pretty-URL slash redirect and the public site's slash normalization.",
+  "backendRepository": "BAXHEN-CORPORATION/baxhen-websites",
+  "backendOperations": "docs/caption-kit.json in the backend repository",
+  "coverage": ["sales page", "English media and captions", "$47 one-time Whop checkout plus applicable tax", "database-backed optional platform waitlist", "signed leave-list link", "WhatsApp custom requests"],
+  "translations": "English is the current edition. Approved language files, media and future route selection live in the backend, with whole-funnel sources in the AI Challenge product project.",
+  "deployment": "Commit and push main in this repository; existing website hosting updates the public route.",
+  "independentBuyerPurchaseVerified": false
+}
