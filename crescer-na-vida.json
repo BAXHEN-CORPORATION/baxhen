@@ -5,6 +5,7 @@
   "backendRepository": "BAXHEN-CORPORATION/baxhen-websites",
   "implementation": "Same forwarding pattern as Udemy Caption Kit: root to explicit backend index.html, child paths to matching backend paths. Explicit HTML avoids pretty-URL slash redirect loops.",
   "backendOperations": "docs/crescer-na-vida.json",
-  "offer": "Free ebook and fillable worksheet. Optional EUR3 one-time support plus applicable tax, using a distinct Whop checkout.",
-  "deployment": "Push main in backend first, then this public-domain repository. Verify page, assets, free files and support redirect on the public domain."
+  "offer": "Free ebook and fillable worksheet after Whop checkout. Optional EUR3 one-time contribution plus applicable tax; both plans deliver the same files inside Whop.",
+  "deployment": "Backend auto-deploys on main. Existing root and child forwarding also cover /acesso, /apoio and retired /arquivos URLs; no additional frontend routing is required.",
+  "delivery": "No direct full PDF/ZIP downloads. Backend actions remain 503 until the native Whop attachments have been published and delivery.ready is enabled."
 }
