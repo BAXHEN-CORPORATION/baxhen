@@ -7,5 +7,5 @@
   "backendOperations": "docs/crescer-na-vida.json",
   "offer": "Free ebook and fillable worksheet after Whop checkout. Optional EUR3 one-time contribution plus applicable tax; both plans deliver the same files inside Whop.",
   "deployment": "Backend auto-deploys on main. Existing root and child forwarding also cover /acesso, /apoio and retired /arquivos URLs; no additional frontend routing is required.",
-  "delivery": "No direct full PDF/ZIP downloads. Backend actions remain 503 until the native Whop attachments have been published and delivery.ready is enabled."
+  "delivery": "No direct full PDF/ZIP downloads. Both PDFs are published in Whop with product-gated visibility. Backend delivery.ready=true enables the free and optional contribution checkout routes; setting it false restores a 503 preparation page."
 }
