@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async rewrites() {
     return [
+      ...['', 'e-leiloes-como-funciona', 'leiloes-imoveis', 'terrenos-rusticos', 'e-leiloes-registo', 'riscos-leiloes', 'negociacao-particular', 'custos-comprar-leilao', 'e-leiloes-ou-financas', 'leiloes-carros', 'guia-e-leiloes', 'consultoria-leiloes', 'sobre', 'contactos'].map((slug) => ({
+        source: `/leiloes-portugal${slug ? `/${slug}` : ''}`,
+        destination: `https://websites.baxhen.com/leiloes-portugal${slug ? `/${slug}` : ''}/index.html`,
+      })),
+      {
+        source: '/leiloes-portugal/:path+',
+        destination: 'https://websites.baxhen.com/leiloes-portugal/:path+',
+      },
       {
         source: "/the-best-way-to-grow-in-life",
         destination: "https://websites.baxhen.com/the-best-way-to-grow-in-life/index.html",
