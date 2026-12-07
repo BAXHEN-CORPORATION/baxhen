@@ -1,0 +1,10 @@
+{
+  "product_id": "PROD-20261207-1eb66c54",
+  "source_product_id": "PROD-20261207-909de802",
+  "public_url": "https://www.baxhen.com/the-best-way-to-grow-in-life",
+  "backend_url": "https://websites.baxhen.com/the-best-way-to-grow-in-life/index.html",
+  "implementation": "Same forwarding pattern as Portuguese guide: root to backend explicit index.html and child paths to matching backend paths.",
+  "offer": "English edition, free Whop checkout and optional EUR3 one-time support plus applicable tax.",
+  "delivery": "Whop-only files; native PDF upload and publication pending. Backend actions remain 503 until delivery.ready=true.",
+  "backend_operations": "docs/grow-in-life.json"
+}

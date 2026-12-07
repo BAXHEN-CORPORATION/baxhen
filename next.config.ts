@@ -4,6 +4,14 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
+        source: "/the-best-way-to-grow-in-life",
+        destination: "https://websites.baxhen.com/the-best-way-to-grow-in-life/index.html",
+      },
+      {
+        source: "/the-best-way-to-grow-in-life/:path+",
+        destination: "https://websites.baxhen.com/the-best-way-to-grow-in-life/:path+",
+      },
+      {
         source: "/a-melhor-forma-de-crescer-na-vida",
         destination: "https://websites.baxhen.com/a-melhor-forma-de-crescer-na-vida/index.html",
       },
