@@ -1,0 +1,10 @@
+{
+  "productId": "PROD-20261207-909de802",
+  "publicUrl": "https://www.baxhen.com/a-melhor-forma-de-crescer-na-vida",
+  "backendUrl": "https://websites.baxhen.com/a-melhor-forma-de-crescer-na-vida/index.html",
+  "backendRepository": "BAXHEN-CORPORATION/baxhen-websites",
+  "implementation": "Same forwarding pattern as Udemy Caption Kit: root to explicit backend index.html, child paths to matching backend paths. Explicit HTML avoids pretty-URL slash redirect loops.",
+  "backendOperations": "docs/crescer-na-vida.json",
+  "offer": "Free ebook and fillable worksheet. Optional EUR3 one-time support plus applicable tax, using a distinct Whop checkout.",
+  "deployment": "Push main in backend first, then this public-domain repository. Verify page, assets, free files and support redirect on the public domain."
+}
