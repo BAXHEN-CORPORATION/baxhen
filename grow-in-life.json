@@ -5,6 +5,6 @@
   "backend_url": "https://websites.baxhen.com/the-best-way-to-grow-in-life/index.html",
   "implementation": "Same forwarding pattern as Portuguese guide: root to backend explicit index.html and child paths to matching backend paths.",
   "offer": "English edition, free Whop checkout and optional EUR3 one-time support plus applicable tax.",
-  "delivery": "Whop-only files; native PDF upload and publication pending. Backend actions remain 503 until delivery.ready=true.",
+  "delivery": "English PDFs published in product-gated Whop content. Both downloaded files match the approved local release hashes. Backend delivery.ready=true enables the free and optional EUR3 checkout actions.",
   "backend_operations": "docs/grow-in-life.json"
 }
