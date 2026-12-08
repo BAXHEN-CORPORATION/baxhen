@@ -23,5 +23,56 @@
     ],
     "actual_index_status": "Both new URLs not indexed at inspection time; requests are not indexing or ranking evidence.",
     "traffic_rank_or_conversion_evidence": null
+  },
+  "discovery": {
+    "revision": "r002",
+    "reviewed_on": "2026-12-08",
+    "short_answers": 14,
+    "visible_faqs": 23,
+    "question_basis": "Questions derived from the supplied keyword topics and existing manuscript, not observed customer questions. Answers summarize reviewed material; no new transaction, tax outcome or commercial result is asserted.",
+    "provenance": "Each page maps to source_chapters in discovery-content.json. Existing PDFs unchanged.",
+    "events": {
+      "endpoint": "/leiloes-portugal/events",
+      "sink": "Hosting runtime logs; event=leiloes.discovery",
+      "actions": [
+        "page_view",
+        "guide_click",
+        "sample_open",
+        "checkout_click"
+      ],
+      "sources": [
+        "chatgpt",
+        "google",
+        "bing",
+        "other_search",
+        "referral",
+        "direct"
+      ],
+      "scope": "Event counts only; no visitor IDs, no unique-visitor or purchase claim. First-party requests omit credentials. DNT/GPC respected.",
+      "retention": "Determined by existing hosting logs; no new database or analytics provider."
+    },
+    "cloudflare": {
+      "checked_on": "2026-12-08",
+      "domain": "baxhen.com",
+      "access": "Existing business Google sign-in succeeded; authenticated dashboard read.",
+      "policy": {
+        "search": "Allow (do not block)",
+        "training": "Disallow",
+        "agents": "Block on ad pages",
+        "bot_preference_sync": true,
+        "oai_searchbot_block_switch": false
+      },
+      "changes": "No Cloudflare security or training setting changed.",
+      "filtered_report": {
+        "window": "Last 7 days",
+        "crawler": "OAI-SearchBot",
+        "requests": 2,
+        "allowed": 2,
+        "failed": 0,
+        "http_200": 2,
+        "guide_path_listed": true
+      },
+      "limitations": "The two earlier diagnostic requests identified themselves as OAI-SearchBot. The report alone does not distinguish them from real OpenAI traffic. No source-IP verification or independent OpenAI crawl is established. Counts are not citations, visitors or sales."
+    }
   }
 }
