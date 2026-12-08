@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async rewrites() {
     return [
+      ...["", "how-e-leiloes-works", "property-auctions", "rural-land-auctions", "e-leiloes-registration", "auction-risks", "private-negotiation", "auction-purchase-costs", "e-leiloes-vs-tax-auctions", "car-auctions", "e-leiloes-guide", "auction-consulting", "about", "contact"].map((slug) => ({
+        source: `/auctions-portugal${slug ? `/${slug}` : ''}`,
+        destination: `https://websites.baxhen.com/auctions-portugal${slug ? `/${slug}` : ''}/index.html`,
+      })),
+      { source: '/auctions-portugal/:path+', destination: 'https://websites.baxhen.com/auctions-portugal/:path+' },
       ...['', 'e-leiloes-como-funciona', 'leiloes-imoveis', 'terrenos-rusticos', 'e-leiloes-registo', 'riscos-leiloes', 'negociacao-particular', 'custos-comprar-leilao', 'e-leiloes-ou-financas', 'leiloes-carros', 'guia-e-leiloes', 'consultoria-leiloes', 'sobre', 'contactos'].map((slug) => ({
         source: `/leiloes-portugal${slug ? `/${slug}` : ''}`,
         destination: `https://websites.baxhen.com/leiloes-portugal${slug ? `/${slug}` : ''}/index.html`,

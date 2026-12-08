@@ -1,0 +1,44 @@
+{
+  "public_url": "https://www.baxhen.com/auctions-portugal",
+  "product_id": "PROD-20261208-182121e0",
+  "language": "en",
+  "price_eur": 47,
+  "tax_included": false,
+  "checkout": {
+    "ready": true,
+    "whop_product_id": "prod_9qzb3lGqf5A45",
+    "whop_plan_id": "plan_2GSWa3YQC5jXu",
+    "experience_id": "exp_uP8z3PyJhZ1Q9H",
+    "checkout_url": "https://whop.com/checkout/plan_2GSWa3YQC5jXu",
+    "native_files": [
+      {
+        "name": "auctions-in-portugal.pdf",
+        "pages": 75,
+        "bytes": 285742,
+        "sha256": "8cecd52d80ee97db2a893d4a4814eb40141703089ba6117f70a7e1d7452acbaf",
+        "native_file_id": "90bc7f2dd5f444eba91952735d6c6ec2"
+      },
+      {
+        "name": "auction-worksheets.pdf",
+        "pages": 23,
+        "bytes": 133571,
+        "sha256": "a88a49e54de27eaf07b3bba369f13c3f1f3050821efcf41220e8b74b5091366b",
+        "native_file_id": "f5fef11a4a664e63bacd73ebc0546ed2"
+      }
+    ],
+    "listing_url": "https://whop.com/baxhen-project/auctions-in-portugal-everything-you-need-to-get-started/",
+    "delivery_url": "https://whop.com/baxhen-project/exp_uP8z3PyJhZ1Q9H/app/",
+    "price_eur": 47,
+    "tax_included": false,
+    "payment_type": "one_time",
+    "verified_on": "2026-12-08",
+    "checkout_portugal_preview": {
+      "base": 47,
+      "tax": 10.81,
+      "total": 57.81,
+      "tax_rate_percent": 23
+    },
+    "verification": "Both published native English PDFs downloaded from Content app; exact SHA256 matches to final originals. English-product-gated app only; product preview displays both files. Global and plan-specific after-checkout redirects read back to English app. Visible product and public direct checkout with correct English title, one-time EUR47 plus tax verified. No charge incurred; independent new-buyer checkout completion not performed."
+  },
+  "delivery_scope": "Both published native English PDFs downloaded from Content app; exact SHA256 matches to final originals. English-product-gated app only; product preview displays both files. Global and plan-specific after-checkout redirects read back to English app. Visible product and public direct checkout with correct English title, one-time EUR47 plus tax verified. No charge incurred; independent new-buyer checkout completion not performed."
+}
