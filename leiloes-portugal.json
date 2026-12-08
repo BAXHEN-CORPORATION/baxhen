@@ -4,5 +4,24 @@
   "pages": 14,
   "sitemap": "https://www.baxhen.com/sitemap.xml",
   "operations": "Backend docs/leiloes-portugal.json",
-  "delivery": "Published customer view in owner account. Both downloads succeeded and hashes match approved local release exactly. Product gating restricted to the auction product. No independent buyer checkout or payment submitted."
+  "delivery": "Published customer view in owner account. Both downloads succeeded and hashes match approved local release exactly. Product gating restricted to the auction product. No independent buyer checkout or payment submitted.",
+  "search_console": {
+    "checked_on": "2026-12-08",
+    "property": "sc-domain:baxhen.com",
+    "sitemap": "https://www.baxhen.com/sitemap.xml",
+    "submission": "Sitemap enviado — success dialog observed.",
+    "hub_live_test": "O URL está disponível para o Google; É possível indexar a página; 1 valid breadcrumbs item.",
+    "index_requests": [
+      {
+        "url": "https://www.baxhen.com/leiloes-portugal",
+        "result": "Indexação solicitada — priority crawl queue confirmed."
+      },
+      {
+        "url": "https://www.baxhen.com/leiloes-portugal/guia-e-leiloes",
+        "result": "Indexação solicitada — priority crawl queue confirmed."
+      }
+    ],
+    "actual_index_status": "Both new URLs not indexed at inspection time; requests are not indexing or ranking evidence.",
+    "traffic_rank_or_conversion_evidence": null
+  }
 }
