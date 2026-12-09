@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async rewrites() {
     return [
+      ...['', 'curriculo', 'curriculo-simples', 'exemplos-de-curriculo', 'curriculo-sem-experiencia', 'curriculo-para-estagio', 'curriculo-online-gratis', 'curriculo-europass', 'diario-de-estagio', 'revisao-curriculo', 'app-diario-profissional', 'privacidade', 'sobre'].map((slug) => ({
+        source: `/primeiro-contrato${slug ? `/${slug}` : ''}`,
+        destination: `https://websites.baxhen.com/primeiro-contrato${slug ? `/${slug}` : ''}/index.html`,
+      })),
+      { source: '/primeiro-contrato/:path+', destination: 'https://websites.baxhen.com/primeiro-contrato/:path+' },
       ...["", "how-e-leiloes-works", "property-auctions", "rural-land-auctions", "e-leiloes-registration", "auction-risks", "private-negotiation", "auction-purchase-costs", "e-leiloes-vs-tax-auctions", "car-auctions", "e-leiloes-guide", "auction-consulting", "about", "contact"].map((slug) => ({
         source: `/auctions-portugal${slug ? `/${slug}` : ''}`,
         destination: `https://websites.baxhen.com/auctions-portugal${slug ? `/${slug}` : ''}/index.html`,

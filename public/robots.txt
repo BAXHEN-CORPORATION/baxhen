@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /api/
+Disallow: /primeiro-contrato/api/
 Disallow: /admin/
 Disallow: /leiloes-portugal/comprar
 Disallow: /leiloes-portugal/events
@@ -9,6 +10,7 @@ Allow: /
 
 User-agent: OAI-SearchBot
 Disallow: /api/
+Disallow: /primeiro-contrato/api/
 Disallow: /admin/
 Disallow: /leiloes-portugal/comprar
 Disallow: /leiloes-portugal/events

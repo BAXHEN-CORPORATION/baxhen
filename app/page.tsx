@@ -382,7 +382,10 @@ function HomeContent() {
           <span className="font-semibold text-sm">baxh<span style={{ color: "#00e5ff" }}>e</span>n</span>
         </a>
 
-        <nav className="flex items-center gap-6">
+        <nav className="flex flex-wrap items-center justify-center gap-6">
+          <a href="/primeiro-contrato" lang="pt-PT" className="text-sm transition-colors duration-150 hover:text-white" style={{ color: "#999" }}>
+            Currículos e primeiro estágio
+          </a>
           <a href="/leiloes-portugal" lang="pt-PT" className="text-xs transition-colors duration-150 hover:text-white" style={{ color: "#999" }}>
             Leilões em Portugal
           </a>
