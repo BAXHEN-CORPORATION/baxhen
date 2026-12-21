@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense } from "react";
+import { translations } from "@/hooks/translations";
 import { useLanguage } from "@/hooks/useLanguage";
 
 // ── Icons ────────────────────────────────────────────────────────────────────
@@ -82,6 +83,10 @@ const stats = [
 
 function HomeContent() {
   const { t } = useLanguage();
+  return <HomeView t={t} />;
+}
+
+function HomeView({ t }: { t: (key: string) => string }) {
   const experienceFunnelUrl   = process.env.NEXT_PUBLIC_EXPERIENCE_FUNNEL_URL   ?? "/funnels/baxhen/invisibility-investigation/variant-a/hijacked-call"
   const startExperienceUrl    = process.env.NEXT_PUBLIC_START_EXPERIENCE_URL    ?? "/funnels/baxhen/invisibility-investigation/variant-a/hijacked-call"
   const startConversationUrl  = process.env.NEXT_PUBLIC_START_CONVERSATION_URL  ?? "#"
@@ -389,6 +394,9 @@ function HomeContent() {
           <a href="/leiloes-portugal" lang="pt-PT" className="text-xs transition-colors duration-150 hover:text-white" style={{ color: "#999" }}>
             Leilões em Portugal
           </a>
+          <a href="/auctions-portugal" lang="en" className="text-xs transition-colors duration-150 hover:text-white" style={{ color: "#999" }}>
+            Auctions in Portugal
+          </a>
           {(["privacyPolicy", "termsOfService", "security"] as const).map(
             (key) => (
               <a
@@ -413,7 +421,7 @@ function HomeContent() {
 
 export default function Home() {
   return (
-    <Suspense>
+    <Suspense fallback={<HomeView t={(key) => translations.en[key] ?? key} />}>
       <HomeContent />
     </Suspense>
   );
