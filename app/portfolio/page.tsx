@@ -30,8 +30,8 @@ export default async function Portfolio(props: Props) {
   const language = await getLanguage(props);
   const pt = language === "pt";
   const keys: (keyof typeof work)[] = pt
-    ? ["gilmara", "episoden", "red"]
-    : ["episoden", "red", "gilmara"];
+    ? ["fio", "gilmara", "episoden", "red"]
+    : ["episoden", "red", "gilmara", "fio"];
   return (
     <div className={styles.home + " " + styles.portfolio} lang={language}>
       <QuoteProvider key={language} language={language}>

@@ -31,6 +31,21 @@ export const work = {
       en: "An interview with a shampoo bottle becomes a story about practising English. A paper-cut animation made as a gift for Episoden.",
     },
   },
+  fio: {
+    src: "/exemplos/o-fio-vermelho.mp4",
+    poster: "/exemplos/o-fio-vermelho.jpg",
+    title: "O Fio Vermelho · Leonardo Batista",
+    name: "O Fio Vermelho",
+    author: "Leonardo Batista",
+    audio: "PT",
+    duration: "1:07",
+    instagram: "https://www.instagram.com/oeleo.batista/reel/DhQ_NnRSunh/",
+    category: { pt: "Curta narrado", en: "Narrated short" },
+    description: {
+      pt: "Uma mão se abre e solta o fio vermelho. Na versão em português, a animação acompanha o ritmo da voz de Leonardo e as pausas entre as frases.",
+      en: "A hand opens and lets go of the red thread. In the Portuguese version, the animation follows the rhythm of Leonardo’s voice and the pauses between his words.",
+    },
+  },
   red: {
     src: "/exemplos/the-red-thread.mp4",
     poster: "/exemplos/the-red-thread.jpg",

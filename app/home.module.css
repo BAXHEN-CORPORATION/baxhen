@@ -586,8 +586,8 @@
 }
 .home .reelGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 3vw, 48px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 42px clamp(18px, 2vw, 30px);
 }
 .home .reelGrid article {
   min-width: 0;
@@ -657,6 +657,14 @@
 }
 .home .portFooter a {
   margin-top: 0;
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .home .reelGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 42px 32px;
+    max-width: 800px;
+    margin-inline: auto;
+  }
 }
 @media (max-width: 760px) {
   .home .reelGrid {
