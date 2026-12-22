@@ -4,13 +4,20 @@ import type { NextRequest } from "next/server";
 export function middleware(request: NextRequest) {
   const response = NextResponse.next();
 
-  // Only set cookie if not already present
-  if (!request.cookies.has("lang")) {
+  const choice =
+    request.nextUrl.pathname === "/"
+      ? request.nextUrl.searchParams.get("lang")
+      : null;
+  const explicit = choice === "pt" || choice === "en";
+  if (
+    !request.cookies.has("lang") ||
+    (explicit && request.cookies.get("lang")?.value !== choice)
+  ) {
     const acceptLanguage = request.headers.get("accept-language") ?? "";
     const prefersPortuguese = /^pt\b|pt-[A-Z]{2}/i.test(
       acceptLanguage.split(",")[0]?.trim() ?? "",
     );
-    const lang = prefersPortuguese ? "pt" : "en";
+    const lang = explicit ? choice : prefersPortuguese ? "pt" : "en";
 
     response.cookies.set("lang", lang, {
       path: "/",

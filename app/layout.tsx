@@ -13,9 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Baxhen — Gamified Sales Experiences",
-  description:
-    "We build interactive sales experiences — simulated calls, WhatsApp threads, SMS narratives — that guide your prospect to a yes, without feeling like a pitch.",
+  title: "Baxhen",
   icons: {
     icon: "/favicon-32.png",
     apple: "/favicon-apple-touch-180.png",

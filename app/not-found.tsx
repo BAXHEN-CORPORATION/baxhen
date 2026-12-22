@@ -23,8 +23,8 @@ export default function NotFound() {
         <span style={{ color: "#00e5ff" }}>exist</span>
       </h1>
 
-      <p className="text-sm mb-10" style={{ color: "#555" }}>
-        wrong turn. no funnels here.
+      <p className="text-sm mb-10" style={{ color: "#bcc9db" }}>
+        The page may have moved.
       </p>
 
       <Link
