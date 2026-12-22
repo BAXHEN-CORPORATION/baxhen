@@ -39,7 +39,7 @@ export const work = {
     author: "Leonardo Batista",
     audio: "EN",
     duration: "1:00",
-    instagram: "",
+    instagram: "https://www.instagram.com/oeleo.batista.en/reel/DhQ-qJmCocJ/",
     category: { pt: "Curta narrado", en: "Narrated short" },
     description: {
       pt: "Um fio vermelho atravessa espelhos, uma cadeira vazia e um pêndulo. A animação acompanha a voz de Leonardo numa reflexão sobre vingança e a decisão de ir embora.",
