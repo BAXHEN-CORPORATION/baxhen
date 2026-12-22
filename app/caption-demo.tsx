@@ -6,6 +6,7 @@ import styles from "./home.module.css";
 type Props = {
   language: "pt" | "en";
   example: {
+    title: string;
     src: string;
     poster: string;
     label: string;
@@ -56,17 +57,34 @@ export function CaptionDemo({ language, example }: Props) {
         poster={example.poster}
         src={example.src}
         controls={!showPlay}
-        onPlay={() => setShowPlay(false)}
+        onPlay={(event) => {
+          setShowPlay(false);
+          const active = event.currentTarget;
+          active
+            .closest("main")
+            ?.querySelectorAll("video")
+            .forEach((other) => {
+              if (other !== active && !other.paused) other.pause();
+            });
+        }}
         onError={() => setFailed(true)}
         aria-label={example.label}
       >
         <a href={example.src}>
-          {pt ? "Abrir vídeo da Gilmara" : "Open The Shampoo Interview"}
+          {pt ? "Abrir vídeo" : "Open video"} · {example.title}
         </a>
       </video>
       {failed ? (
-        <a className={styles.watch} href={example.instagram}>
-          <span>{pt ? "Ver no Instagram ↗" : "Watch on Instagram ↗"}</span>
+        <a className={styles.watch} href={example.instagram || example.src}>
+          <span>
+            {example.instagram
+              ? pt
+                ? "Ver no Instagram ↗"
+                : "Watch on Instagram ↗"
+              : pt
+                ? "Abrir vídeo ↗"
+                : "Open video ↗"}
+          </span>
         </a>
       ) : showPlay ? (
         <button type="button" className={styles.watch} onClick={playClip}>

@@ -1,0 +1,61 @@
+import type { Language } from "./home-language";
+
+export const work = {
+  gilmara: {
+    src: "/exemplos/gilmara-numero-14.mp4?v=fabrica-padaria",
+    poster: "/exemplos/gilmara-numero-14.jpg?v=fabrica-padaria",
+    title: "Gilmara Kuamoto · Só que Não Podcast",
+    name: "Só que Não Podcast",
+    author: "Gilmara Kuamoto",
+    audio: "PT",
+    duration: "0:29",
+    instagram: "https://www.instagram.com/p/DhP9k0eP5F0/",
+    category: { pt: "Corte de podcast", en: "Podcast clip" },
+    description: {
+      pt: "Um crachá na esteira e uma padaria em movimento dão vida à história de Gilmara. O corte combina a entrevista com cenas animadas e legendas.",
+      en: "A badge on a conveyor belt and a bakery in motion bring Gilmara’s story to life. The edit pairs the interview with animation and Portuguese captions.",
+    },
+  },
+  episoden: {
+    src: "/exemplos/episoden-the-shampoo-interview.mp4",
+    poster: "/exemplos/episoden-the-shampoo-interview.jpg",
+    title: "The Shampoo Interview · Episoden",
+    name: "The Shampoo Interview",
+    author: "Episoden",
+    audio: "EN",
+    duration: "0:35",
+    instagram: "https://www.instagram.com/xabax.hen/reel/DhQ56OTsEPx/",
+    category: { pt: "Animação de marca", en: "Brand animation" },
+    description: {
+      pt: "Uma entrevista com um frasco de shampoo vira uma história sobre praticar inglês. Animação em estilo recorte de papel, criada como presente para a Episoden.",
+      en: "An interview with a shampoo bottle becomes a story about practising English. A paper-cut animation made as a gift for Episoden.",
+    },
+  },
+  red: {
+    src: "/exemplos/the-red-thread.mp4",
+    poster: "/exemplos/the-red-thread.jpg",
+    title: "The Red Thread · Leonardo Batista",
+    name: "The Red Thread",
+    author: "Leonardo Batista",
+    audio: "EN",
+    duration: "1:00",
+    instagram: "",
+    category: { pt: "Curta narrado", en: "Narrated short" },
+    description: {
+      pt: "Um fio vermelho atravessa espelhos, uma cadeira vazia e um pêndulo. A animação acompanha a voz de Leonardo numa reflexão sobre vingança e a decisão de ir embora.",
+      en: "A red thread winds through mirrors, an empty chair and a pendulum. Leonardo’s narration follows a choice between revenge and walking away.",
+    },
+  },
+};
+
+export function sample(key: keyof typeof work, language: Language) {
+  const film = work[key];
+  return {
+    ...film,
+    label: film.name + ". " + film.description[language],
+    play:
+      (language === "pt" ? "Ver exemplo" : "Watch example") +
+      " · " +
+      film.duration,
+  };
+}
