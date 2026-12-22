@@ -230,6 +230,49 @@
   border-radius: inherit;
   border: 1px solid #91c2e45e;
 }
+.home .video,
+.home .watch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.home .video {
+  object-fit: contain;
+  background: #070a13;
+}
+.home .watch {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8%;
+  background: linear-gradient(transparent 78%, #040c1bba);
+}
+.home .watch span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: var(--blue);
+  color: var(--ink);
+  font-size: clamp(12px, 5cqw, 15px);
+  font-weight: 700;
+  border-radius: 30px;
+}
+.home .watch span::before {
+  content: "";
+  border-block: 6px solid transparent;
+  border-left: 10px solid currentColor;
+}
+.home .watch:hover span {
+  background: #8eeeff;
+}
+.home figcaption a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
 .home .behind {
   position: absolute;
   inset: calc(50% - 72px) -8% auto;

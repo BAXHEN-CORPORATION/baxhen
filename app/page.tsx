@@ -149,17 +149,30 @@ export default async function Home(props: Props) {
           <figure>
             <Waveform />
             <div className={styles.cover}>
-              <Microphone />
-              <div className={styles.time}>
-                <span>Cut Engine</span>
-                <span>9:16</span>
-              </div>
+              {!pt && (
+                <>
+                  <Microphone />
+                  <div className={styles.time}>
+                    <span>Cut Engine</span>
+                    <span>9:16</span>
+                  </div>
+                </>
+              )}
               <CaptionDemo language={language} />
             </div>
             <figcaption>
-              {pt
-                ? "Exemplo de legenda · Ilustração sem áudio"
-                : "Illustrative caption demo · Silent"}
+              {pt ? (
+                <a
+                  href="https://www.instagram.com/p/DhP9k0eP5F0/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Ver a publicação de Gilmara Kuamoto, do Só que Não Podcast, no Instagram"
+                >
+                  Gilmara Kuamoto · Só que Não Podcast ↗
+                </a>
+              ) : (
+                "Illustrative caption demo · Silent"
+              )}
             </figcaption>
           </figure>
         </header>
