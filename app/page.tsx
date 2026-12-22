@@ -1,11 +1,29 @@
 import type { Metadata, Viewport } from "next";
 import { headers, cookies } from "next/headers";
 import { CaptionDemo } from "./caption-demo";
-import { Microphone, Waveform } from "./illustration";
+import { Waveform } from "./illustration";
 import styles from "./home.module.css";
 
 const instagram = "https://www.instagram.com/xabax.hen/";
 const home = "https://www.baxhen.com/";
+const examples = {
+  pt: {
+    src: "/exemplos/gilmara-numero-14.mp4?v=fabrica-padaria",
+    poster: "/exemplos/gilmara-numero-14.jpg?v=fabrica-padaria",
+    label: "Na fábrica, eu era o número 14. Gilmara Kuamoto no Só que Não Podcast, com cenas animadas da fábrica e da padaria e legendas em português.",
+    play: "Ver exemplo · 0:29",
+    title: "Gilmara Kuamoto · Só que Não Podcast",
+    instagram: "https://www.instagram.com/p/DhP9k0eP5F0/",
+  },
+  en: {
+    src: "/exemplos/episoden-the-shampoo-interview.mp4",
+    poster: "/exemplos/episoden-the-shampoo-interview.jpg",
+    label: "The Shampoo Interview. An animated short about practising English on Episoden, with English captions.",
+    play: "Watch example · 0:35",
+    title: "The Shampoo Interview · Episoden",
+    instagram: "https://www.instagram.com/xabax.hen/reel/DhQ56OTsEPx/",
+  },
+};
 type Props = { searchParams: Promise<{ lang?: string | string[] }> };
 
 async function getLanguage({ searchParams }: Props) {
@@ -69,6 +87,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function Home(props: Props) {
   const language = await getLanguage(props);
   const pt = language === "pt";
+  const example = examples[language];
 
   return (
     <div className={styles.home} lang={language}>
@@ -149,30 +168,21 @@ export default async function Home(props: Props) {
           <figure>
             <Waveform />
             <div className={styles.cover}>
-              {!pt && (
-                <>
-                  <Microphone />
-                  <div className={styles.time}>
-                    <span>Cut Engine</span>
-                    <span>9:16</span>
-                  </div>
-                </>
-              )}
-              <CaptionDemo language={language} />
+              <CaptionDemo key={language} language={language} example={example} />
             </div>
             <figcaption>
-              {pt ? (
-                <a
-                  href="https://www.instagram.com/p/DhP9k0eP5F0/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Ver a publicação de Gilmara Kuamoto, do Só que Não Podcast, no Instagram"
-                >
-                  Gilmara Kuamoto · Só que Não Podcast ↗
-                </a>
-              ) : (
-                "Illustrative caption demo · Silent"
-              )}
+              <a
+                href={example.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={
+                  pt
+                    ? "Ver a publicação de Gilmara Kuamoto, do Só que Não Podcast, no Instagram"
+                    : "Watch The Shampoo Interview about Episoden on Baxhen’s Instagram"
+                }
+              >
+                {example.title} ↗
+              </a>
             </figcaption>
           </figure>
         </header>
