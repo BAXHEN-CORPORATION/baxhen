@@ -16,6 +16,8 @@ export function CaptionDemo({ language }: { language: "pt" | "en" }) {
   return language === "pt" ? <PodcastClip /> : <IllustratedCaptions />;
 }
 
+const podcastClip = "/exemplos/gilmara-numero-14.mp4?v=fabrica-padaria";
+
 function PodcastClip() {
   const player = useRef<HTMLVideoElement>(null);
   const [showPlay, setShowPlay] = useState(false);
@@ -48,14 +50,14 @@ function PodcastClip() {
         height={1280}
         playsInline
         preload="none"
-        poster="/exemplos/gilmara-numero-14.jpg"
-        src="/exemplos/gilmara-numero-14.mp4"
+        poster="/exemplos/gilmara-numero-14.jpg?v=fabrica-padaria"
+        src={podcastClip}
         controls={!showPlay}
         onPlay={() => setShowPlay(false)}
         onError={() => setFailed(true)}
-        aria-label="Na fábrica, eu era o número 14. Gilmara Kuamoto no Só que Não Podcast, com legendas em português."
+        aria-label="Na fábrica, eu era o número 14. Gilmara Kuamoto no Só que Não Podcast, com cenas animadas da fábrica e da padaria e legendas em português."
       >
-        <a href="/exemplos/gilmara-numero-14.mp4">Abrir vídeo da Gilmara</a>
+        <a href={podcastClip}>Abrir vídeo da Gilmara</a>
       </video>
       {failed ? (
         <a
