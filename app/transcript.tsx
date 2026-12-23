@@ -25,7 +25,7 @@ export function Transcript({
       if (!result.ok) throw new Error();
       const text = await result.text();
       if (!text.startsWith("WEBVTT")) throw new Error();
-      // The four published VTT files contain plain, unnumbered cues.
+      // Portfolio VTT files contain plain, unnumbered cues.
       const cues = text
         .trim()
         .split(/\r?\n\r?\n/)

@@ -227,19 +227,24 @@ export function Showcase({ language }: { language: Language }) {
           {pt ? "Quero um vídeo assim" : "Get a video like this"}
           <span className="sr-only"> · {current.name}</span>
         </QuoteButton>
-        <a
-          aria-live={running ? "off" : "polite"}
-          href={current.instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={
-            pt
-              ? "Ver no Instagram · " + current.title
-              : "View on Instagram · " + current.title
-          }
-        >
-          {current.title} ↗
-        </a>
+        <div className={home.credit} aria-live={running ? "off" : "polite"}>
+          {current.instagram ? (
+            <a
+              href={current.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={
+                pt
+                  ? "Ver no Instagram · " + current.title
+                  : "View on Instagram · " + current.title
+              }
+            >
+              {current.title} ↗
+            </a>
+          ) : (
+            current.title
+          )}
+        </div>
         <Transcript
           key={current.key}
           language={language}

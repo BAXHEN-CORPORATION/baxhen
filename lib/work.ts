@@ -9,11 +9,28 @@ export const work = {
     author: "Gilmara Kuamoto",
     audio: "PT",
     duration: "0:29",
+    service: "clips",
     instagram: "https://www.instagram.com/p/DhP9k0eP5F0/",
     category: { pt: "Corte de podcast", en: "Podcast clip" },
     description: {
       pt: "Um crachá na esteira e uma padaria em movimento dão vida à história de Gilmara. O corte combina a entrevista com cenas animadas e legendas.",
       en: "A badge on a conveyor belt and a bakery in motion bring Gilmara’s story to life. The edit pairs the interview with animation and Portuguese captions.",
+    },
+  },
+  sorriso: {
+    src: "/exemplos/o-sorriso.mp4",
+    poster: "/exemplos/o-sorriso.jpg",
+    title: "O Sorriso · Daiane Santos",
+    name: "O Sorriso",
+    author: "Daiane Santos",
+    audio: "PT",
+    duration: "0:30",
+    service: "motion",
+    instagram: "",
+    category: { pt: "Animação de marca", en: "Brand animation" },
+    description: {
+      pt: "Como se desenha um sorriso sem desenhar a boca? Nesta animação de Natal para Daiane Santos, uma menina mostra à mãe onde começa o seu sorriso.",
+      en: "How do you draw a smile without drawing a mouth? In this animated Christmas story for Daiane Santos, a little girl shows her mother where her smile begins.",
     },
   },
   episoden: {
@@ -24,6 +41,7 @@ export const work = {
     author: "Episoden",
     audio: "EN",
     duration: "0:35",
+    service: "motion",
     instagram: "https://www.instagram.com/xabax.hen/reel/DhQ56OTsEPx/",
     category: { pt: "Animação de marca", en: "Brand animation" },
     description: {
@@ -39,6 +57,7 @@ export const work = {
     author: "Leonardo Batista",
     audio: "PT",
     duration: "1:07",
+    service: undefined,
     instagram: "https://www.instagram.com/oeleo.batista/reel/DhQ_NnRSunh/",
     category: { pt: "Curta narrado", en: "Narrated short" },
     description: {
@@ -54,6 +73,7 @@ export const work = {
     author: "Leonardo Batista",
     audio: "EN",
     duration: "1:00",
+    service: undefined,
     instagram: "https://www.instagram.com/oeleo.batista.en/reel/DhQ-qJmCocJ/",
     category: { pt: "Curta narrado", en: "Narrated short" },
     description: {
@@ -61,13 +81,13 @@ export const work = {
       en: "A red thread winds through mirrors, an empty chair and a pendulum. Leonardo’s narration follows a choice between revenge and walking away.",
     },
   },
-};
+} as const;
 
 export type Example = keyof typeof work;
 
 export const portfolioOrder: Record<Language, Example[]> = {
-  pt: ["fio", "gilmara", "episoden", "red"],
-  en: ["episoden", "red", "gilmara", "fio"],
+  pt: ["sorriso", "fio", "gilmara", "episoden", "red"],
+  en: ["episoden", "red", "sorriso", "gilmara", "fio"],
 };
 
 // Keep the familiar cover in front without changing the order on /portfolio.

@@ -6,6 +6,7 @@ import {
   cardPosition,
   wrapIndex,
   portfolioOrder,
+  work,
 } from "../lib/work.ts";
 
 for (const language of ["pt", "en"]) {
@@ -15,13 +16,14 @@ for (const language of ["pt", "en"]) {
     language + " keeps its initial cover and shows the full portfolio once",
     () => {
       assert.equal(keys[0], language === "pt" ? "gilmara" : "episoden");
-      assert.equal(count, 4);
+      assert.deepEqual(new Set(keys), new Set(Object.keys(work)));
       assert.deepEqual(new Set(keys), new Set(portfolioOrder[language]));
       assert.equal(new Set(keys).size, count);
-      assert.equal(
-        new Set(keys.map((key) => sample(key, language).instagram)).size,
-        count,
-      );
+      const links = keys
+        .map((key) => sample(key, language).instagram)
+        .filter(Boolean);
+      assert.equal(new Set(links).size, links.length);
+      assert.equal(sample("sorriso", language).service, "motion");
       for (const key of keys) {
         const film = sample(key, language);
         assert.equal(film.key, key);

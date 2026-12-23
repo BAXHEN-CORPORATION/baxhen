@@ -125,11 +125,7 @@ function QuoteDialog({
   const botField = useRef<HTMLInputElement>(null);
   const initialService =
     plans.find((p) => p.name === plan)?.service ??
-    (example === "gilmara"
-      ? "clips"
-      : example === "episoden"
-        ? "motion"
-        : undefined);
+    (example ? work[example].service : undefined);
   const [step, setStep] = useState(initialService ? 2 : 1);
   const [picked, setPicked] = useState(Boolean(initialService));
   const [editing, setEditing] = useState(false);
@@ -484,10 +480,10 @@ function QuoteDialog({
                       value={form.example}
                       onChange={(event) => {
                         const title = event.target.value;
-                        if (title === work.gilmara.name)
-                          chooseService("clips", title);
-                        else if (title === work.episoden.name)
-                          chooseService("motion", title);
+                        const service = Object.values(work).find(
+                          (film) => film.name === title,
+                        )?.service;
+                        if (service) chooseService(service, title);
                         else {
                           setForm({ ...form, example: title });
                           if (title) setPicked(false);

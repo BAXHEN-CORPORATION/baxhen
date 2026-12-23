@@ -116,6 +116,9 @@ test("only fixed categories are accepted in journey measurements", () => {
     deadline: "na",
   };
   assert.ok(isEventData(valid));
+  for (const source of Object.keys(work)) {
+    assert.ok(isEventData({ ...valid, source }));
+  }
   for (const bad of [
     null,
     {},
@@ -129,7 +132,13 @@ test("only fixed categories are accepted in journey measurements", () => {
 });
 
 test("captions match each reel and cover its timeline", () => {
-  const duration = { gilmara: 28.8, episoden: 35, red: 59.5, fio: 67.458 };
+  const duration = {
+    gilmara: 28.8,
+    episoden: 35,
+    sorriso: 30,
+    red: 59.5,
+    fio: 67.458,
+  };
   for (const key of Object.keys(work)) {
     const film = sample(key, "pt");
     assert.equal(film.trackLanguage, film.audio.toLowerCase());

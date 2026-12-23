@@ -4,7 +4,7 @@ const dimensions = {
   page: ["home", "portfolio"],
   locale: ["pt", "en"],
   screen: ["mobile", "desktop"],
-  source: ["general", "plan", "gilmara", "episoden", "fio", "red"],
+  source: ["general", "plan", "gilmara", "episoden", "sorriso", "fio", "red"],
   service: ["clips", "motion", "undecided"],
   startup: ["na", "under_1s", "1_to_3s", "over_3s"],
   deadline: ["na", "specified", "exploring"],
