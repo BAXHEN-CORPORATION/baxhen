@@ -16,6 +16,21 @@ export const work = {
       en: "A badge on a conveyor belt and a bakery in motion bring Gilmara’s story to life. The edit pairs the interview with animation and Portuguese captions.",
     },
   },
+  pilates: {
+    src: "/exemplos/pilates-setubal.mp4",
+    title: "A borracha demitiu-se · Pilates Setúbal",
+    name: "A borracha demitiu-se",
+    author: "Pilates Setúbal",
+    audio: "PT",
+    duration: "0:32",
+    service: "motion",
+    instagram: "",
+    category: { pt: "Animação de marca", en: "Brand animation" },
+    description: {
+      pt: "A Rita passou o ano a adiar o Pilates. De tanto apagar a mesma palavra da agenda, a borracha decidiu demitir-se. A Baxhen criou esta animação em recortes de papel como prenda de Natal para o Pilates Setúbal.",
+      en: "Rita keeps putting off Pilates. After a year of rubbing the same word out of her diary, her eraser quits. Baxhen made this paper cutout animation as a Christmas gift for Pilates Setúbal.",
+    },
+  },
   pipo: {
     src: "/exemplos/pet-guardioes.mp4",
     title: "O cão invisível · Pet Guardiões",
@@ -157,6 +172,7 @@ export type Example = keyof typeof work;
 
 export const portfolioOrder: Record<Language, Example[]> = {
   pt: [
+    "pilates",
     "pipo",
     "dolphin",
     "acai",
@@ -171,6 +187,7 @@ export const portfolioOrder: Record<Language, Example[]> = {
   en: [
     "episoden",
     "red",
+    "pilates",
     "pipo",
     "dolphin",
     "acai",

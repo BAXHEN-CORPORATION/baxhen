@@ -138,6 +138,7 @@ test("captions match each reel and cover its timeline", () => {
     sorriso: 30,
     dedinho: 32,
     chuco: 26.9,
+    pilates: 32,
     pipo: 32,
     dolphin: 29,
     acai: 29,
