@@ -17,6 +17,22 @@ export const work = {
       en: "A badge on a conveyor belt and a bakery in motion bring Gilmara’s story to life. The edit pairs the interview with animation and Portuguese captions.",
     },
   },
+  chuco: {
+    src: "/exemplos/o-chuco.mp4",
+    poster: "/exemplos/o-chuco.jpg",
+    title: "O Chuço · Pedrexpoente",
+    name: "O Chuço",
+    author: "Pedrexpoente",
+    audio: "PT",
+    duration: "0:27",
+    service: "motion",
+    instagram: "",
+    category: { pt: "Animação de marca", en: "Brand animation" },
+    description: {
+      pt: "Porque é que um miúdo precisa de um guarda-chuva para lavar os dentes? Nesta animação para a Pedrexpoente, as palavras dão lugar ao desenho de uma nova casa de banho.",
+      en: "Why does a boy need an umbrella to brush his teeth? In this animation for Pedrexpoente, the words on screen turn into a drawing of a new bathroom.",
+    },
+  },
   dedinho: {
     src: "/exemplos/o-dedinho.mp4",
     poster: "/exemplos/o-dedinho.jpg",
@@ -102,8 +118,8 @@ export const work = {
 export type Example = keyof typeof work;
 
 export const portfolioOrder: Record<Language, Example[]> = {
-  pt: ["dedinho", "sorriso", "fio", "gilmara", "episoden", "red"],
-  en: ["episoden", "red", "dedinho", "sorriso", "gilmara", "fio"],
+  pt: ["chuco", "dedinho", "sorriso", "fio", "gilmara", "episoden", "red"],
+  en: ["episoden", "red", "chuco", "dedinho", "sorriso", "gilmara", "fio"],
 };
 
 // Keep the familiar cover in front without changing the order on /portfolio.

@@ -772,13 +772,12 @@
     min-height: 2.32em;
   }
 }
-@media (min-width: 1360px) {
-  .home.portfolio .wrap {
-    width: min(1360px, 92%);
-  }
+@media (min-width: 1024px) {
   .home .reelGrid {
-    --columns: 6;
+    --columns: 4;
   }
+}
+@media (min-width: 1024px) and (max-width: 1160px) {
   .home .reelGrid .exampleQuote {
     font-size: 14px;
     gap: 6px;
