@@ -2,31 +2,66 @@
 
 import { useEffect, useRef, useState } from "react";
 import { recordEvent } from "@/lib/journey";
+import {
+  compactMedia,
+  needsLowData,
+  type ConnectionHints,
+} from "@/lib/playback";
 import type { sample } from "@/lib/work";
 import styles from "./home.module.css";
 
 type Props = {
   language: "pt" | "en";
   example: ReturnType<typeof sample>;
+  deferPoster?: boolean;
 };
 
-export function CaptionDemo({ language, example }: Props) {
+export function CaptionDemo({ language, example, deferPoster = false }: Props) {
   const pt = language === "pt";
   const player = useRef<HTMLVideoElement>(null);
   const started = useRef<number | null>(null);
   const [showPlay, setShowPlay] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [near, setNear] = useState(!deferPoster);
 
   useEffect(() => {
     // Keep the native controls available until the custom play button can work.
-    if (player.current?.paused) setShowPlay(true);
-  }, []);
+    const video = player.current;
+    if (!video) return;
+    if (video.paused) setShowPlay(true);
+    if (!deferPoster) return;
+    if (!("IntersectionObserver" in window)) {
+      setNear(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "250px 0px" },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [deferPoster]);
 
   async function playClip() {
     const video = player.current;
     if (!video) return;
     started.current = performance.now();
     setShowPlay(false);
+    // Re-evaluate at the click, in case the viewport or network changed.
+    const { connection } = navigator as Navigator & {
+      connection?: ConnectionHints;
+    };
+    const small =
+      window.matchMedia(compactMedia).matches || needsLowData(connection);
+    const target = small ? example.mobileSrc : example.src;
+    if (video.currentSrc !== new URL(target, document.baseURI).href) {
+      video.src = target;
+    }
     try {
       await video.play();
       if (!video.paused) video.focus({ preventScroll: true });
@@ -45,8 +80,7 @@ export function CaptionDemo({ language, example }: Props) {
         height={1280}
         playsInline
         preload="none"
-        poster={example.poster}
-        src={example.src}
+        poster={near ? example.poster : undefined}
         controls={!showPlay}
         onPlay={(event) => {
           setShowPlay(false);
@@ -71,9 +105,17 @@ export function CaptionDemo({ language, example }: Props) {
                   : "over_3s",
           });
         }}
-        onError={() => setFailed(true)}
+        onError={(event) => {
+          if (event.target === event.currentTarget) setFailed(true);
+        }}
         aria-label={example.label + " · " + example.spoken}
       >
+        <source media={compactMedia} src={example.mobileSrc} type="video/mp4" />
+        <source
+          src={example.src}
+          type="video/mp4"
+          onError={() => setFailed(true)}
+        />
         <track
           kind="captions"
           src={example.captions}

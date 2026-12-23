@@ -3,7 +3,6 @@ import type { Language } from "./home-language";
 export const work = {
   gilmara: {
     src: "/exemplos/gilmara-numero-14.mp4?v=fabrica-padaria",
-    poster: "/exemplos/gilmara-numero-14.jpg?v=fabrica-padaria",
     title: "Gilmara Kuamoto · Só que Não Podcast",
     name: "Só que Não Podcast",
     author: "Gilmara Kuamoto",
@@ -19,7 +18,6 @@ export const work = {
   },
   chuco: {
     src: "/exemplos/o-chuco.mp4",
-    poster: "/exemplos/o-chuco.jpg",
     title: "O Chuço · Pedrexpoente",
     name: "O Chuço",
     author: "Pedrexpoente",
@@ -35,7 +33,6 @@ export const work = {
   },
   dedinho: {
     src: "/exemplos/o-dedinho.mp4",
-    poster: "/exemplos/o-dedinho.jpg",
     title: "O Dedinho · Daiane Santos",
     name: "O Dedinho",
     author: "Daiane Santos",
@@ -51,7 +48,6 @@ export const work = {
   },
   sorriso: {
     src: "/exemplos/o-sorriso.mp4",
-    poster: "/exemplos/o-sorriso.jpg",
     title: "O Sorriso · Daiane Santos",
     name: "O Sorriso",
     author: "Daiane Santos",
@@ -67,7 +63,6 @@ export const work = {
   },
   episoden: {
     src: "/exemplos/episoden-the-shampoo-interview.mp4",
-    poster: "/exemplos/episoden-the-shampoo-interview.jpg",
     title: "The Shampoo Interview · Episoden",
     name: "The Shampoo Interview",
     author: "Episoden",
@@ -83,7 +78,6 @@ export const work = {
   },
   fio: {
     src: "/exemplos/o-fio-vermelho.mp4",
-    poster: "/exemplos/o-fio-vermelho.jpg",
     title: "O Fio Vermelho · Leonardo Batista",
     name: "O Fio Vermelho",
     author: "Leonardo Batista",
@@ -99,7 +93,6 @@ export const work = {
   },
   red: {
     src: "/exemplos/the-red-thread.mp4",
-    poster: "/exemplos/the-red-thread.jpg",
     title: "The Red Thread · Leonardo Batista",
     name: "The Red Thread",
     author: "Leonardo Batista",
@@ -145,6 +138,8 @@ export function sample(key: Example, language: Language) {
   return {
     ...film,
     key,
+    poster: film.src.replace(".mp4", ".webp"),
+    mobileSrc: film.src.replace(".mp4", ".mobile.mp4"),
     captions: film.src.split("?")[0].replace(/\.mp4$/, ".vtt"),
     trackLanguage: film.audio === "PT" ? "pt" : "en",
     spoken:

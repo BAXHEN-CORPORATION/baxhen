@@ -51,12 +51,16 @@ export default async function Portfolio(props: Props) {
             </QuoteButton>
           </header>
           <div className={styles.reelGrid}>
-            {keys.map((key) => {
+            {keys.map((key, index) => {
               const film = sample(key, language);
               return (
                 <article key={key}>
                   <div className={styles.cover}>
-                    <CaptionDemo language={language} example={film} />
+                    <CaptionDemo
+                      language={language}
+                      example={film}
+                      deferPoster={index > 0}
+                    />
                   </div>
                   <p className={styles.reelType}>
                     {film.category[language]} <span>· {film.audio}</span>

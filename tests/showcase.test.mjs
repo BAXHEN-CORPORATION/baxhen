@@ -30,7 +30,8 @@ for (const language of ["pt", "en"]) {
         const film = sample(key, language);
         assert.equal(film.key, key);
         assert.ok(film.captions.endsWith(".vtt"));
-        assert.ok(film.poster.includes(".jpg"));
+        assert.ok(film.poster.includes(".webp"));
+        assert.ok(film.mobileSrc.includes(".mobile.mp4"));
       }
     },
   );

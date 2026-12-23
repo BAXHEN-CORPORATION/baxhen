@@ -144,7 +144,11 @@ export function Showcase({ language }: { language: Language }) {
                 key={key}
                 className={styles.card}
                 data-position={position}
-                style={{ backgroundImage: 'url("' + film.poster + '")' }}
+                style={
+                  position === "left" || position === "right"
+                    ? { backgroundImage: 'url("' + film.poster + '")' }
+                    : undefined
+                }
                 aria-hidden={!active}
               >
                 {active && <CaptionDemo example={film} language={language} />}
