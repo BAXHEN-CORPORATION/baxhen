@@ -63,10 +63,23 @@ export const work = {
   },
 };
 
-export function sample(key: keyof typeof work, language: Language) {
+export type Example = keyof typeof work;
+
+export function sample(key: Example, language: Language) {
   const film = work[key];
   return {
     ...film,
+    key,
+    captions: film.src.split("?")[0].replace(/\.mp4$/, ".vtt"),
+    trackLanguage: film.audio === "PT" ? "pt" : "en",
+    spoken:
+      film.audio === "PT"
+        ? language === "pt"
+          ? "português"
+          : "Portuguese"
+        : language === "pt"
+          ? "inglês"
+          : "English",
     label: film.name + ". " + film.description[language],
     play:
       (language === "pt" ? "Ver exemplo" : "Watch example") +

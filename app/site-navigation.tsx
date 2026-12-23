@@ -1,7 +1,6 @@
 import { headers, cookies } from "next/headers";
 import {
-  browserLanguage,
-  isLanguage,
+  resolveLanguage,
   preferenceCookie,
   type Language,
 } from "@/lib/home-language";
@@ -11,10 +10,12 @@ export type Props = { searchParams: Promise<{ lang?: string | string[] }> };
 
 export async function getLanguage({ searchParams }: Props) {
   const { lang } = await searchParams;
-  if (isLanguage(lang)) return lang;
   const preference = (await cookies()).get(preferenceCookie)?.value;
-  if (isLanguage(preference)) return preference;
-  return browserLanguage((await headers()).get("accept-language"));
+  return resolveLanguage(
+    lang,
+    preference,
+    (await headers()).get("accept-language"),
+  );
 }
 
 export function Navigation({

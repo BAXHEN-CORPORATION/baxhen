@@ -3,6 +3,7 @@ import { sample, work } from "@/lib/work";
 import { QuoteButton, QuoteProvider } from "../quote-dialog";
 import { Navigation, getLanguage, type Props } from "../site-navigation";
 import { CaptionDemo } from "../caption-demo";
+import { Transcript } from "../transcript";
 import styles from "../home.module.css";
 
 const url = "https://www.baxhen.com/portfolio";
@@ -64,9 +65,14 @@ export default async function Portfolio(props: Props) {
                   </p>
                   <h2>{film.name}</h2>
                   <p className={styles.byline}>{film.author}</p>
+                  <QuoteButton className={styles.exampleQuote} example={key}>
+                    {pt ? "Quero um vídeo assim" : "Get a video like this"}
+                    <span className="sr-only"> · {film.name}</span>
+                  </QuoteButton>
                   <p className={styles.description}>
                     {film.description[language]}
                   </p>
+                  <Transcript language={language} example={film} />
                   {film.instagram && (
                     <a
                       className={styles.sourceLink}

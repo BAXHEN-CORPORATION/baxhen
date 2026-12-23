@@ -5,6 +5,7 @@ import { plans, serviceKeys, services } from "@/lib/quotes";
 import { AudioLines, Shapes } from "lucide-react";
 import { QuoteButton, QuoteProvider } from "./quote-dialog";
 import { CaptionDemo } from "./caption-demo";
+import { Transcript } from "./transcript";
 import { Waveform } from "./illustration";
 import styles from "./home.module.css";
 
@@ -91,11 +92,15 @@ export default async function Home(props: Props) {
                   {pt ? "Ver portfólio" : "See portfolio"}{" "}
                   <span aria-hidden="true">↗</span>
                 </a>
+                <a className={styles.mobilePlans} href="#planos">
+                  {pt ? "Ver planos" : "See plans"}{" "}
+                  <span aria-hidden="true">↓</span>
+                </a>
               </div>
               <p className={styles.hint}>
                 {pt
-                  ? "Conte o que precisa e receba uma proposta por e-mail."
-                  : "Tell us what you need and get a proposal by email."}
+                  ? "Receba uma proposta por e-mail."
+                  : "Get your proposal by email."}
               </p>
             </div>
             <figure>
@@ -108,6 +113,13 @@ export default async function Home(props: Props) {
                 />
               </div>
               <figcaption>
+                <QuoteButton
+                  className={styles.exampleQuote}
+                  example={example.key}
+                >
+                  {pt ? "Quero um vídeo assim" : "Get a video like this"}
+                  <span className="sr-only"> · {example.name}</span>
+                </QuoteButton>
                 <a
                   href={example.instagram}
                   target="_blank"
@@ -120,6 +132,7 @@ export default async function Home(props: Props) {
                 >
                   {example.title} ↗
                 </a>
+                <Transcript language={language} example={example} />
               </figcaption>
             </figure>
           </header>
@@ -199,8 +212,8 @@ export default async function Home(props: Props) {
             })}
             <p className={styles.fine}>
               {pt
-                ? "Uma rodada de ajustes por entrega. Vídeos em português ou inglês."
-                : "One round of revisions per delivery. Videos in English or Portuguese."}
+                ? "Todos os planos incluem MP4 vertical em português ou inglês e uma rodada de ajustes por entrega. A proposta define a duração dos vídeos, o volume de gravações a analisar e a data da primeira entrega."
+                : "All plans include vertical MP4 files in English or Portuguese and one round of revisions per delivery. Your proposal specifies the video length, how much footage we’ll review and the first delivery date."}
             </p>
           </section>
         </main>
@@ -222,18 +235,25 @@ export default async function Home(props: Props) {
           </div>
           <div className={styles.wrap + " " + styles.bottom}>
             <span>© 2026 Baxhen</span>
-            <a href="https://www.baxhen.com/cut-engine">
-              {pt ? "Aplicativo para YouTube" : "YouTube app"}
-            </a>
-            <a href="https://www.baxhen.com/primeiro-contrato" lang="pt">
-              Primeiro Contrato
-            </a>
-            <a href="https://www.baxhen.com/leiloes-portugal" lang="pt">
-              Leilões em Portugal
-            </a>
-            <a href="https://www.baxhen.com/auctions-portugal" lang="en">
-              Auctions in Portugal
-            </a>
+            <details className={styles.otherProjects}>
+              <summary>
+                {pt ? "Outros projetos da Baxhen" : "Other Baxhen projects"}
+              </summary>
+              <div>
+                <a href="https://www.baxhen.com/cut-engine">
+                  {pt ? "Aplicativo para YouTube" : "YouTube app"}
+                </a>
+                <a href="https://www.baxhen.com/primeiro-contrato" lang="pt">
+                  Primeiro Contrato
+                </a>
+                <a href="https://www.baxhen.com/leiloes-portugal" lang="pt">
+                  Leilões em Portugal
+                </a>
+                <a href="https://www.baxhen.com/auctions-portugal" lang="en">
+                  Auctions in Portugal
+                </a>
+              </div>
+            </details>
           </div>
         </footer>
       </QuoteProvider>

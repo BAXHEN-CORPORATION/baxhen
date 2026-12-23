@@ -2,6 +2,16 @@ export type Language = "pt" | "en";
 
 // The legacy "lang" cookie was also set for inferred languages and static files.
 export const preferenceCookie = "baxhen-lang";
+export const languageHeader = "x-baxhen-language";
+
+export function resolveLanguage(
+  choice: unknown,
+  preference: unknown,
+  acceptLanguage: string | null,
+): Language {
+  if (isLanguage(choice)) return choice;
+  return isLanguage(preference) ? preference : browserLanguage(acceptLanguage);
+}
 
 export function isLanguage(value: unknown): value is Language {
   return value === "pt" || value === "en";

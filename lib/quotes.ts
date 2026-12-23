@@ -39,8 +39,8 @@ export const plans = [
     pt: "40 cortes por mês",
     en: "40 clips a month",
     detail: {
-      pt: "Quatro entregas de dez cortes para até duas marcas, com acesso antecipado a novas ferramentas.",
-      en: "Four batches of ten clips for up to two brands, plus early access to new tools.",
+      pt: "Quatro entregas de dez cortes para até duas marcas. Inclui as legendas e a personalização de cores do Creator, além do acesso antecipado a novas ferramentas.",
+      en: "Four batches of ten clips for up to two brands. Includes the same captions and custom colours as Creator, plus early access to new tools.",
     },
   },
   {
@@ -73,17 +73,139 @@ export const contentLanguages = {
   both: { pt: "Português e inglês", en: "Portuguese and English" },
 };
 
-export type Quote = {
+export const startOptions = {
+  month: { pt: "Este mês", en: "This month" },
+  next: { pt: "Próximo mês", en: "Next month" },
+  exploring: { pt: "Ainda estou avaliando", en: "Still exploring" },
+};
+
+export const bilingualOptions = {
+  split: {
+    pt: "Dividir o total entre os idiomas",
+    en: "Split the total between languages",
+  },
+  translate: {
+    pt: "Cada vídeo nos dois idiomas",
+    en: "Each video in both languages",
+  },
+  recommend: { pt: "Quero uma recomendação", en: "Help me choose" },
+};
+
+export type Project = {
   service: Service;
   plan: Plan | "";
   language: ContentLanguage;
-  name: string;
-  brand: string;
-  email: string;
+  start: keyof typeof startOptions | "";
+  bilingual: keyof typeof bilingualOptions | "";
   link: string;
   recording: string;
   brief: string;
 };
+
+export type Quote = Project & {
+  name: string;
+  brand: string;
+  email: string;
+  example: string;
+};
+
+export function newProject(
+  service: Service,
+  language: Language,
+  plan?: Plan,
+): Project {
+  return {
+    service,
+    plan:
+      plans.find((p) => p.service === service && p.name === plan)?.name ?? "",
+    language,
+    start: "",
+    bilingual: "",
+    link: "",
+    recording: "",
+    brief: "",
+  };
+}
+
+export function validReference(value: string, service: Service) {
+  const text = value.trim();
+  if (!text) return true;
+  if (service === "motion" && /^@[a-z\d_](?:[a-z\d_.-]*[a-z\d_])?$/i.test(text))
+    return true;
+  if (!/^https?:\/\/[^/]/i.test(text) || /[\s\\]/.test(text)) return false;
+  try {
+    const url = new URL(text);
+    return (
+      !url.username &&
+      !url.password &&
+      url.hostname.includes(".") &&
+      url.hostname
+        .split(".")
+        .every((part) => /^[a-z\d](?:[a-z\d-]*[a-z\d])?$/i.test(part))
+    );
+  } catch {
+    return false;
+  }
+}
+
+export type Field =
+  | "recording"
+  | "brief"
+  | "link"
+  | "name"
+  | "email"
+  | "bilingual"
+  | "start"
+  | "service";
+export type Errors = Partial<Record<Field, string>>;
+
+export function validateStep(
+  step: number,
+  form: Quote,
+  locale: Language,
+  picked = true,
+): Errors {
+  const pt = locale === "pt";
+  const errors: Errors = {};
+  if (step === 1 && !picked)
+    errors.service = pt ? "Escolha uma opção." : "Choose one option.";
+  if (step === 2 && form.language === "both" && !form.bilingual)
+    errors.bilingual = pt
+      ? "Escolha como usar os dois idiomas."
+      : "Choose how to use both languages.";
+  if (step === 3) {
+    if (form.service === "clips" && !form.recording.trim())
+      errors.recording = pt
+        ? "Informe a quantidade e a duração das gravações."
+        : "Enter the number and length of your recordings.";
+    if (!form.brief.trim())
+      errors.brief = pt
+        ? "Conte quem você quer alcançar e com qual objetivo."
+        : "Tell us your audience and goal.";
+    if (!form.start)
+      errors.start = pt
+        ? "Indique quando gostaria de começar."
+        : "Select when you’d like to start.";
+    if (!validReference(form.link, form.service))
+      errors.link =
+        form.service === "clips"
+          ? pt
+            ? "Use um link público que comece com https:// ou http://."
+            : "Use a public link starting with https:// or http://."
+          : pt
+            ? "Use @perfil ou um link completo, como https://exemplo.com."
+            : "Use @profile or a full link such as https://example.com.";
+  }
+  if (step === 4) {
+    if (!form.name.trim())
+      errors.name = pt ? "Informe seu nome." : "Enter your name.";
+    if (!/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(form.email.trim()))
+      errors.email = pt
+        ? "Confira o e-mail. Use um endereço como nome@empresa.com."
+        : "Check the email address. Try name@example.com.";
+  }
+  return errors;
+}
 
 export function describePlan(name: Quote["plan"], lang: Language) {
   const plan = plans.find((p) => p.name === name);
@@ -104,6 +226,12 @@ export function quoteFields(quote: Quote, locale: Language, honeypot: string) {
     service: services[quote.service][locale],
     plan: describePlan(quote.plan, locale),
     language: contentLanguages[quote.language][locale],
+    bilingual:
+      quote.language === "both" && quote.bilingual
+        ? bilingualOptions[quote.bilingual][locale]
+        : "",
+    start: quote.start ? startOptions[quote.start][locale] : "",
+    example: quote.example || "",
     recording: quote.service === "clips" ? quote.recording.trim() : "",
     link: quote.link.trim(),
     brief: quote.brief.trim(),

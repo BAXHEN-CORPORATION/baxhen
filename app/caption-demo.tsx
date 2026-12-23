@@ -1,44 +1,35 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { recordEvent } from "@/lib/journey";
+import type { sample } from "@/lib/work";
 import styles from "./home.module.css";
 
 type Props = {
   language: "pt" | "en";
-  example: {
-    title: string;
-    src: string;
-    poster: string;
-    label: string;
-    play: string;
-    instagram: string;
-  };
+  example: ReturnType<typeof sample>;
 };
 
 export function CaptionDemo({ language, example }: Props) {
   const pt = language === "pt";
   const player = useRef<HTMLVideoElement>(null);
+  const started = useRef<number | null>(null);
   const [showPlay, setShowPlay] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const root = document.documentElement;
-    const previous = root.lang;
-    root.lang = language;
     // Keep the native controls available until the custom play button can work.
     if (player.current?.paused) setShowPlay(true);
-    return () => {
-      root.lang = previous;
-    };
-  }, [language]);
+  }, []);
 
   async function playClip() {
     const video = player.current;
     if (!video) return;
+    started.current = performance.now();
     setShowPlay(false);
     try {
       await video.play();
-      video.focus({ preventScroll: true });
+      if (!video.paused) video.focus({ preventScroll: true });
     } catch {
       // The visitor can still use the browser controls if playback was blocked.
       if (video.error) setFailed(true);
@@ -60,16 +51,35 @@ export function CaptionDemo({ language, example }: Props) {
         onPlay={(event) => {
           setShowPlay(false);
           const active = event.currentTarget;
-          active
-            .closest("main")
-            ?.querySelectorAll("video")
-            .forEach((other) => {
-              if (other !== active && !other.paused) other.pause();
-            });
+          document.querySelectorAll("video").forEach((other) => {
+            if (other !== active && !other.paused) other.pause();
+          });
+        }}
+        onPlaying={() => {
+          if (started.current === null) return;
+          const elapsed = performance.now() - started.current;
+          started.current = null;
+          recordEvent({
+            action: "play",
+            source: example.key,
+            locale: language,
+            startup:
+              elapsed < 1000
+                ? "under_1s"
+                : elapsed < 3000
+                  ? "1_to_3s"
+                  : "over_3s",
+          });
         }}
         onError={() => setFailed(true)}
-        aria-label={example.label}
+        aria-label={example.label + " · " + example.spoken}
       >
+        <track
+          kind="captions"
+          src={example.captions}
+          srcLang={example.trackLanguage}
+          label={example.audio === "PT" ? "Português" : "English"}
+        />
         <a href={example.src}>
           {pt ? "Abrir vídeo" : "Open video"} · {example.title}
         </a>
@@ -89,6 +99,10 @@ export function CaptionDemo({ language, example }: Props) {
       ) : showPlay ? (
         <button type="button" className={styles.watch} onClick={playClip}>
           <span>{example.play}</span>
+          <span className="sr-only">
+            {" "}
+            {example.name} · {example.spoken}
+          </span>
         </button>
       ) : null}
     </>
