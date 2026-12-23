@@ -1,12 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Navigation, getLanguage, type Props } from "./site-navigation";
-import { sample } from "@/lib/work";
 import { plans, serviceKeys, services } from "@/lib/quotes";
 import { AudioLines, Shapes } from "lucide-react";
 import { QuoteButton, QuoteProvider } from "./quote-dialog";
-import { CaptionDemo } from "./caption-demo";
-import { Transcript } from "./transcript";
-import { Waveform } from "./illustration";
+import { Showcase } from "./showcase";
 import styles from "./home.module.css";
 
 const home = "https://www.baxhen.com/";
@@ -62,7 +59,6 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function Home(props: Props) {
   const language = await getLanguage(props);
   const pt = language === "pt";
-  const example = sample(pt ? "gilmara" : "episoden", language);
 
   return (
     <div className={styles.home} lang={language}>
@@ -103,38 +99,7 @@ export default async function Home(props: Props) {
                   : "Get your proposal by email."}
               </p>
             </div>
-            <figure>
-              <Waveform />
-              <div className={styles.cover}>
-                <CaptionDemo
-                  key={language}
-                  language={language}
-                  example={example}
-                />
-              </div>
-              <figcaption>
-                <QuoteButton
-                  className={styles.exampleQuote}
-                  example={example.key}
-                >
-                  {pt ? "Quero um vídeo assim" : "Get a video like this"}
-                  <span className="sr-only"> · {example.name}</span>
-                </QuoteButton>
-                <a
-                  href={example.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={
-                    pt
-                      ? "Ver a publicação de Gilmara Kuamoto, do Só que Não Podcast, no Instagram"
-                      : "Watch The Shampoo Interview about Episoden on Baxhen’s Instagram"
-                  }
-                >
-                  {example.title} ↗
-                </a>
-                <Transcript language={language} example={example} />
-              </figcaption>
-            </figure>
+            <Showcase language={language} />
           </header>
         </div>
         <main className={styles.wrap}>

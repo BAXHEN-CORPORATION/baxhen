@@ -66,37 +66,16 @@ export const plans = [
 ] as const;
 
 export type Plan = (typeof plans)[number]["name"];
-export type ContentLanguage = "pt" | "en" | "both";
-export const contentLanguages = {
-  pt: { pt: "Português", en: "Portuguese" },
-  en: { pt: "Inglês", en: "English" },
-  both: { pt: "Português e inglês", en: "Portuguese and English" },
-};
-
 export const startOptions = {
   month: { pt: "Este mês", en: "This month" },
   next: { pt: "Próximo mês", en: "Next month" },
   exploring: { pt: "Ainda estou avaliando", en: "Still exploring" },
 };
 
-export const bilingualOptions = {
-  split: {
-    pt: "Dividir o total entre os idiomas",
-    en: "Split the total between languages",
-  },
-  translate: {
-    pt: "Cada vídeo nos dois idiomas",
-    en: "Each video in both languages",
-  },
-  recommend: { pt: "Quero uma recomendação", en: "Help me choose" },
-};
-
 export type Project = {
   service: Service;
   plan: Plan | "";
-  language: ContentLanguage;
   start: keyof typeof startOptions | "";
-  bilingual: keyof typeof bilingualOptions | "";
   link: string;
   recording: string;
   brief: string;
@@ -109,18 +88,12 @@ export type Quote = Project & {
   example: string;
 };
 
-export function newProject(
-  service: Service,
-  language: Language,
-  plan?: Plan,
-): Project {
+export function newProject(service: Service, plan?: Plan): Project {
   return {
     service,
     plan:
       plans.find((p) => p.service === service && p.name === plan)?.name ?? "",
-    language,
     start: "",
-    bilingual: "",
     link: "",
     recording: "",
     brief: "",
@@ -154,7 +127,6 @@ export type Field =
   | "link"
   | "name"
   | "email"
-  | "bilingual"
   | "start"
   | "service";
 export type Errors = Partial<Record<Field, string>>;
@@ -169,10 +141,6 @@ export function validateStep(
   const errors: Errors = {};
   if (step === 1 && !picked)
     errors.service = pt ? "Escolha uma opção." : "Choose one option.";
-  if (step === 2 && form.language === "both" && !form.bilingual)
-    errors.bilingual = pt
-      ? "Escolha como usar os dois idiomas."
-      : "Choose how to use both languages.";
   if (step === 3) {
     if (form.service === "clips" && !form.recording.trim())
       errors.recording = pt
@@ -225,11 +193,8 @@ export function quoteFields(quote: Quote, locale: Language, honeypot: string) {
     brand: quote.brand.trim(),
     service: services[quote.service][locale],
     plan: describePlan(quote.plan, locale),
-    language: contentLanguages[quote.language][locale],
-    bilingual:
-      quote.language === "both" && quote.bilingual
-        ? bilingualOptions[quote.bilingual][locale]
-        : "",
+    // The interface language is a contact hint. Keep the customer's brief intact.
+    language: locale === "pt" ? "Português" : "English",
     start: quote.start ? startOptions[quote.start][locale] : "",
     example: quote.example || "",
     recording: quote.service === "clips" ? quote.recording.trim() : "",

@@ -46,10 +46,10 @@ test("episode URL versus brand handles", () => {
   assert.ok(validReference("@minha.marca", "motion"));
 });
 
-test("required fields, bilingual scope, and matching structured delivery fields", () => {
+test("the active site locale supplies language, independent of the reel and brief", () => {
   for (const language of ["pt", "en"]) {
     const quote = {
-      ...newProject("clips", language, "Creator"),
+      ...newProject("clips", "Creator"),
       name: "",
       email: "bad@email",
       brand: "",
@@ -65,15 +65,10 @@ test("required fields, bilingual scope, and matching structured delivery fields"
       "name",
       "email",
     ]);
-    assert.ok(
-      validateStep(2, { ...quote, language: "both" }, language).bilingual,
-    );
     Object.assign(quote, {
-      language: "both",
-      bilingual: "translate",
       start: "next",
       recording: "3 × 30 min",
-      brief: "Example",
+      brief: "Mensagem do cliente / Original brief",
       email: "demo+film@example.org",
       name: "Example",
     });
@@ -86,22 +81,26 @@ test("required fields, bilingual scope, and matching structured delivery fields"
       language === "pt" ? "Próximo mês" : "Next month",
     );
     assert.equal(
-      data.get("bilingual"),
-      language === "pt"
-        ? "Cada vídeo nos dois idiomas"
-        : "Each video in both languages",
+      data.get("language"),
+      language === "pt" ? "Português" : "English",
     );
+    assert.equal(data.get("locale"), language);
+    assert.equal(data.get("brief"), quote.brief);
+    assert.equal(data.has("bilingual"), false);
     const motion = {
       ...quote,
       service: "motion",
       plan: "Motion",
-      language: "en",
+      example: work.episoden.name,
       link: "@bakery",
       recording: "",
     };
     assert.deepEqual(validateStep(3, motion, language), {});
-    assert.equal(quoteFields(motion, language, "").get("bilingual"), "");
-    assert.equal(newProject("motion", language, "Studio").plan, "");
+    assert.equal(
+      quoteFields(motion, language, "").get("language"),
+      data.get("language"),
+    );
+    assert.equal(newProject("motion", "Studio").plan, "");
   }
 });
 

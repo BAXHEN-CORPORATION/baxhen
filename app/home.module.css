@@ -147,6 +147,23 @@
   grid-template-columns: 55% 45%;
   align-items: center;
   padding: clamp(42px, 4.3vw, 72px) 0;
+  --transcript-height: min(230px, 36dvh);
+}
+.home .hero details[open] > div {
+  height: var(--transcript-height);
+  overflow: auto;
+  padding-inline-end: 10px;
+  scrollbar-color: #5482a7 transparent;
+}
+.home .hero details > div:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (min-width: 761px) {
+  /* Keep the headline centred against the player as the transcript expands. */
+  .home .hero:has(details[open] > div) > div:first-child {
+    margin-bottom: var(--transcript-height);
+  }
 }
 .home .kicker,
 .home .index {

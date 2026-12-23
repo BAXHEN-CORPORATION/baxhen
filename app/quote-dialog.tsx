@@ -20,20 +20,17 @@ import {
 } from "lucide-react";
 import type { Language } from "@/lib/home-language";
 import {
-  bilingualOptions,
   startOptions,
   newProject,
   validateStep,
   type Field,
   type Errors,
   type Project,
-  contentLanguages,
   describePlan,
   plans,
   quoteFields,
   serviceKeys,
   services,
-  type ContentLanguage,
   type Plan,
   type Quote,
   type Service,
@@ -45,6 +42,7 @@ import { recordEvent } from "@/lib/journey";
 
 type Intent = { plan?: Plan; example?: Example };
 const OpenQuote = createContext<((request: Intent) => void) | null>(null);
+export const QuoteOpen = createContext(false);
 
 export function QuoteButton({
   plan,
@@ -96,7 +94,9 @@ export function QuoteProvider({
   }
   return (
     <OpenQuote.Provider value={open}>
-      {children}
+      <QuoteOpen.Provider value={request !== null}>
+        {children}
+      </QuoteOpen.Provider>
       {request && (
         <QuoteDialog
           language={language}
@@ -141,7 +141,7 @@ function QuoteDialog({
     "idle",
   );
   const [form, setForm] = useState<Quote>(() => ({
-    ...newProject(initialService ?? "clips", language, plan),
+    ...newProject(initialService ?? "clips", plan),
     name: "",
     email: "",
     brand: "",
@@ -179,18 +179,9 @@ function QuoteDialog({
       ],
     },
     {
-      section: pt ? "Frequência e idioma" : "Schedule and language",
+      section: pt ? "Frequência" : "Schedule",
       step: 2,
-      rows: [
-        [pt ? "Plano" : "Plan", describePlan(form.plan, language)],
-        [pt ? "Idioma" : "Language", contentLanguages[form.language][language]],
-        [
-          pt ? "Versões" : "Versions",
-          form.language === "both" && form.bilingual
-            ? bilingualOptions[form.bilingual][language]
-            : "",
-        ],
-      ],
+      rows: [[pt ? "Plano" : "Plan", describePlan(form.plan, language)]],
     },
     {
       section: pt ? "Projeto" : "Project",
@@ -252,7 +243,7 @@ function QuoteDialog({
     const { name, email, brand, ...project } = form;
     drafts.current[form.service] = project;
     setForm({
-      ...(drafts.current[service] ?? newProject(service, language)),
+      ...(drafts.current[service] ?? newProject(service)),
       name,
       email,
       brand,
@@ -278,15 +269,7 @@ function QuoteDialog({
     );
   }
   function field(
-    key:
-      | "name"
-      | "email"
-      | "brand"
-      | "brief"
-      | "link"
-      | "recording"
-      | "start"
-      | "bilingual",
+    key: "name" | "email" | "brand" | "brief" | "link" | "recording" | "start",
   ) {
     return {
       name: key,
@@ -525,69 +508,29 @@ function QuoteDialog({
                 </>
               )}
               {step === 2 && (
-                <>
-                  <fieldset>
-                    <legend>{services[form.service][language]}</legend>
-                    {[
-                      ...plans
-                        .filter((p) => p.service === form.service)
-                        .map((p) => p.name),
-                      "" as const,
-                    ].map((name) => (
-                      <label key={name} className={styles.option}>
-                        <input
-                          type="radio"
-                          name="plan"
-                          value={name}
-                          checked={form.plan === name}
-                          onChange={() => setForm({ ...form, plan: name })}
-                        />
-                        <span>{describePlan(name, language)}</span>
-                        {form.plan === name && (
-                          <Check size={19} aria-hidden="true" />
-                        )}
-                      </label>
-                    ))}
-                  </fieldset>
-                  <label>
-                    {pt ? "Idioma dos vídeos" : "Video language"}
-                    <select
-                      name="language"
-                      value={form.language}
-                      onChange={(event) => {
-                        setErrors({});
-                        setForm({
-                          ...form,
-                          language: event.target.value as ContentLanguage,
-                        });
-                      }}
-                    >
-                      {(["pt", "en", "both"] as const).map((key) => (
-                        <option key={key} value={key}>
-                          {contentLanguages[key][language]}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  {form.language === "both" && (
-                    <label>
-                      {pt
-                        ? "Como quer distribuir os vídeos?"
-                        : "How should we divide the videos?"}
-                      <select {...field("bilingual")} required>
-                        <option value="">
-                          {pt ? "Escolha uma opção" : "Choose an option"}
-                        </option>
-                        {Object.entries(bilingualOptions).map(([k, value]) => (
-                          <option key={k} value={k}>
-                            {value[language]}
-                          </option>
-                        ))}
-                      </select>
-                      {message("bilingual")}
+                <fieldset>
+                  <legend>{services[form.service][language]}</legend>
+                  {[
+                    ...plans
+                      .filter((p) => p.service === form.service)
+                      .map((p) => p.name),
+                    "" as const,
+                  ].map((name) => (
+                    <label key={name} className={styles.option}>
+                      <input
+                        type="radio"
+                        name="plan"
+                        value={name}
+                        checked={form.plan === name}
+                        onChange={() => setForm({ ...form, plan: name })}
+                      />
+                      <span>{describePlan(name, language)}</span>
+                      {form.plan === name && (
+                        <Check size={19} aria-hidden="true" />
+                      )}
                     </label>
-                  )}
-                </>
+                  ))}
+                </fieldset>
               )}
               {step === 3 && (
                 <>

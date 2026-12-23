@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { sample, work } from "@/lib/work";
+import { portfolioOrder, sample } from "@/lib/work";
 import { QuoteButton, QuoteProvider } from "../quote-dialog";
 import { Navigation, getLanguage, type Props } from "../site-navigation";
 import { CaptionDemo } from "../caption-demo";
@@ -30,9 +30,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function Portfolio(props: Props) {
   const language = await getLanguage(props);
   const pt = language === "pt";
-  const keys: (keyof typeof work)[] = pt
-    ? ["fio", "gilmara", "episoden", "red"]
-    : ["episoden", "red", "gilmara", "fio"];
+  const keys = portfolioOrder[language];
   return (
     <div className={styles.home + " " + styles.portfolio} lang={language}>
       <QuoteProvider key={language} language={language}>

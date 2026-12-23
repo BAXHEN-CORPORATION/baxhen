@@ -8,9 +8,11 @@ import styles from "./home.module.css";
 export function Transcript({
   language,
   example,
+  onOpenChange,
 }: {
   language: Language;
   example: ReturnType<typeof sample>;
+  onOpenChange?: (open: boolean) => void;
 }) {
   const [lines, setLines] = useState<string[]>();
   const [failed, setFailed] = useState(false);
@@ -50,6 +52,7 @@ export function Transcript({
     <details
       className={styles.transcript}
       onToggle={(event) => {
+        onOpenChange?.(event.currentTarget.open);
         if (event.currentTarget.open && !lines) void load();
       }}
     >
@@ -58,7 +61,10 @@ export function Transcript({
         <span className="sr-only"> {example.name}</span>
       </summary>
       {lines ? (
-        <div lang={example.trackLanguage}>
+        <div
+          lang={example.trackLanguage}
+          tabIndex={onOpenChange ? 0 : undefined}
+        >
           {lines.map((text, index) => (
             <p key={index}>{text}</p>
           ))}

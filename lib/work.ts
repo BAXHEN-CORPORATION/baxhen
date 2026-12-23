@@ -65,6 +65,29 @@ export const work = {
 
 export type Example = keyof typeof work;
 
+export const portfolioOrder: Record<Language, Example[]> = {
+  pt: ["fio", "gilmara", "episoden", "red"],
+  en: ["episoden", "red", "gilmara", "fio"],
+};
+
+// Keep the familiar cover in front without changing the order on /portfolio.
+export function showcaseOrder(language: Language) {
+  const first: Example = language === "pt" ? "gilmara" : "episoden";
+  return [first, ...portfolioOrder[language].filter((key) => key !== first)];
+}
+
+export function wrapIndex(index: number, size: number) {
+  return ((index % size) + size) % size;
+}
+
+export function cardPosition(index: number, active: number, size: number) {
+  const offset = wrapIndex(index - active, size);
+  if (offset === 0) return "center";
+  if (offset === 1) return "right";
+  if (offset === size - 1) return "left";
+  return "back";
+}
+
 export function sample(key: Example, language: Language) {
   const film = work[key];
   return {
