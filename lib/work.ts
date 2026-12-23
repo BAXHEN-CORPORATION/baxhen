@@ -16,6 +16,21 @@ export const work = {
       en: "A badge on a conveyor belt and a bakery in motion bring Gilmara’s story to life. The edit pairs the interview with animation and Portuguese captions.",
     },
   },
+  acai: {
+    src: "/exemplos/so-uma-colherzinha.mp4",
+    title: "Só uma colherzinha · Açaí do Dedé",
+    name: "Só uma colherzinha",
+    author: "Açaí do Dedé",
+    audio: "PT",
+    duration: "0:29",
+    service: "motion",
+    instagram: "",
+    category: { pt: "Animação de marca", en: "Brand animation" },
+    description: {
+      pt: "O neto leva a avó ao Açaí do Dedé e explica como montar o copo. Só não contava com o tamanho da “colherzinha” dela.",
+      en: "A boy takes his grandma to Açaí do Dedé and shows her how to fill her cup. Then she asks for “just one little spoonful.”",
+    },
+  },
   chuco: {
     src: "/exemplos/o-chuco.mp4",
     title: "O Chuço · Pedrexpoente",
@@ -111,8 +126,26 @@ export const work = {
 export type Example = keyof typeof work;
 
 export const portfolioOrder: Record<Language, Example[]> = {
-  pt: ["chuco", "dedinho", "sorriso", "fio", "gilmara", "episoden", "red"],
-  en: ["episoden", "red", "chuco", "dedinho", "sorriso", "gilmara", "fio"],
+  pt: [
+    "acai",
+    "chuco",
+    "dedinho",
+    "sorriso",
+    "fio",
+    "gilmara",
+    "episoden",
+    "red",
+  ],
+  en: [
+    "episoden",
+    "red",
+    "acai",
+    "chuco",
+    "dedinho",
+    "sorriso",
+    "gilmara",
+    "fio",
+  ],
 };
 
 // Keep the familiar cover in front without changing the order on /portfolio.

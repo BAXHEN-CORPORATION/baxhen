@@ -23,7 +23,7 @@ for (const language of ["pt", "en"]) {
         .map((key) => sample(key, language).instagram)
         .filter(Boolean);
       assert.equal(new Set(links).size, links.length);
-      for (const key of ["episoden", "sorriso", "dedinho", "chuco"]) {
+      for (const key of ["episoden", "sorriso", "dedinho", "chuco", "acai"]) {
         assert.equal(sample(key, language).service, "motion");
       }
       for (const key of keys) {

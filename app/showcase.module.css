@@ -188,6 +188,12 @@
     --card: min(62%, 254px);
   }
 }
+@media (max-width: 355px) {
+  .audio {
+    width: 30px;
+    margin-inline: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .showcase *,
   .showcase *::after {
