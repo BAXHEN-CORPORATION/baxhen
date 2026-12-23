@@ -16,6 +16,21 @@ export const work = {
       en: "A badge on a conveyor belt and a bakery in motion bring Gilmara’s story to life. The edit pairs the interview with animation and Portuguese captions.",
     },
   },
+  pipo: {
+    src: "/exemplos/pet-guardioes.mp4",
+    title: "O cão invisível · Pet Guardiões",
+    name: "O cão invisível",
+    author: "Pet Guardiões",
+    audio: "PT",
+    duration: "0:32",
+    service: "motion",
+    instagram: "",
+    category: { pt: "Animação de marca", en: "Brand animation" },
+    description: {
+      pt: "Sempre que ouve a palavra «banho», o Pipo fica invisível. Só se esqueceu de avisar a cauda. A Baxhen criou esta animação em recortes de papel como prenda de Natal para a Pet Guardiões, em Setúbal.",
+      en: "Whenever Pipo hears the word “bath,” he turns invisible. He just forgot to tell his tail. Baxhen made this paper cutout animation as a Christmas gift for Pet Guardiões in Setúbal.",
+    },
+  },
   dolphin: {
     src: "/exemplos/dolphin-bay.mp4",
     title: "O presente que não cabia na caixa · Dolphin Bay",
@@ -142,6 +157,7 @@ export type Example = keyof typeof work;
 
 export const portfolioOrder: Record<Language, Example[]> = {
   pt: [
+    "pipo",
     "dolphin",
     "acai",
     "chuco",
@@ -155,6 +171,7 @@ export const portfolioOrder: Record<Language, Example[]> = {
   en: [
     "episoden",
     "red",
+    "pipo",
     "dolphin",
     "acai",
     "chuco",
