@@ -24,6 +24,7 @@ for (const language of ["pt", "en"]) {
         .filter(Boolean);
       assert.equal(new Set(links).size, links.length);
       assert.equal(sample("sorriso", language).service, "motion");
+      assert.equal(sample("dedinho", language).service, "motion");
       for (const key of keys) {
         const film = sample(key, language);
         assert.equal(film.key, key);

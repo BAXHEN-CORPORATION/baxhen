@@ -17,6 +17,22 @@ export const work = {
       en: "A badge on a conveyor belt and a bakery in motion bring Gilmara’s story to life. The edit pairs the interview with animation and Portuguese captions.",
     },
   },
+  dedinho: {
+    src: "/exemplos/o-dedinho.mp4",
+    poster: "/exemplos/o-dedinho.jpg",
+    title: "O Dedinho · Daiane Santos",
+    name: "O Dedinho",
+    author: "Daiane Santos",
+    audio: "PT",
+    duration: "0:32",
+    service: "motion",
+    instagram: "",
+    category: { pt: "Animação de marca", en: "Brand animation" },
+    description: {
+      pt: "Em pequena, ajudava a mãe a atar os laços dos presentes. Anos depois, o mesmo laço aparece nas suas unhas. Uma animação de Natal sobre três gerações.",
+      en: "As a child, she helped her mother tie bows on Christmas gifts. Years later, the same bow appears on her nails. An animated story about three generations.",
+    },
+  },
   sorriso: {
     src: "/exemplos/o-sorriso.mp4",
     poster: "/exemplos/o-sorriso.jpg",
@@ -86,8 +102,8 @@ export const work = {
 export type Example = keyof typeof work;
 
 export const portfolioOrder: Record<Language, Example[]> = {
-  pt: ["sorriso", "fio", "gilmara", "episoden", "red"],
-  en: ["episoden", "red", "sorriso", "gilmara", "fio"],
+  pt: ["dedinho", "sorriso", "fio", "gilmara", "episoden", "red"],
+  en: ["episoden", "red", "dedinho", "sorriso", "gilmara", "fio"],
 };
 
 // Keep the familiar cover in front without changing the order on /portfolio.
