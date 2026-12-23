@@ -16,6 +16,21 @@ export const work = {
       en: "A badge on a conveyor belt and a bakery in motion bring Gilmara’s story to life. The edit pairs the interview with animation and Portuguese captions.",
     },
   },
+  dolphin: {
+    src: "/exemplos/dolphin-bay.mp4",
+    title: "O presente que não cabia na caixa · Dolphin Bay",
+    name: "O presente que não cabia na caixa",
+    author: "Dolphin Bay",
+    audio: "PT",
+    duration: "0:29",
+    service: "motion",
+    instagram: "",
+    category: { pt: "Animação de Natal", en: "Christmas animation" },
+    description: {
+      pt: "A prenda da Matilde está a pingar. Nesta animação em recortes de papel, criada pela Baxhen como presente para a Dolphin Bay, a baía de Setúbal entra pela sala.",
+      en: "Matilde’s Christmas present springs a leak and Setúbal Bay spills into her living room. Baxhen made this paper cutout animation as a gift for Dolphin Bay.",
+    },
+  },
   acai: {
     src: "/exemplos/so-uma-colherzinha.mp4",
     title: "Só uma colherzinha · Açaí do Dedé",
@@ -127,6 +142,7 @@ export type Example = keyof typeof work;
 
 export const portfolioOrder: Record<Language, Example[]> = {
   pt: [
+    "dolphin",
     "acai",
     "chuco",
     "dedinho",
@@ -139,6 +155,7 @@ export const portfolioOrder: Record<Language, Example[]> = {
   en: [
     "episoden",
     "red",
+    "dolphin",
     "acai",
     "chuco",
     "dedinho",

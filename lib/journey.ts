@@ -9,6 +9,7 @@ const dimensions = {
     "plan",
     "gilmara",
     "episoden",
+    "dolphin",
     "acai",
     "chuco",
     "dedinho",
