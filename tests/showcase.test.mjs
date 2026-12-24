@@ -31,6 +31,13 @@ for (const language of ["pt", "en"]) {
         "acai",
         "dolphin",
         "pipo",
+        "olare",
+        "drika",
+        "mudhut",
+        "classic",
+        "straydogs",
+        "reformer",
+        "flowers",
         "pilates",
       ]) {
         assert.equal(sample(key, language).service, "motion");

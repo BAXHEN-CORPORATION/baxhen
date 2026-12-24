@@ -54,7 +54,7 @@ export default async function Portfolio(props: Props) {
             {keys.map((key, index) => {
               const film = sample(key, language);
               return (
-                <article key={key}>
+                <article key={key} id={key}>
                   <div className={styles.cover}>
                     <CaptionDemo
                       language={language}

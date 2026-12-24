@@ -693,6 +693,7 @@
   gap: 42px var(--gutter);
 }
 .home .reelGrid article {
+  scroll-margin-top: 20px;
   flex: 0 0 calc((100% + var(--gutter)) / var(--columns) - var(--gutter));
   min-width: 0;
   display: flex;
