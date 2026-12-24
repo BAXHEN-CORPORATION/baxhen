@@ -9,6 +9,7 @@ const dimensions = {
     "plan",
     "gilmara",
     "episoden",
+    "solfermig",
     "olare",
     "drika",
     "mudhut",

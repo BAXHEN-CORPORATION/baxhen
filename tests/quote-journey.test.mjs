@@ -138,6 +138,7 @@ test("captions match each reel and cover its timeline", () => {
     sorriso: 30,
     dedinho: 32,
     chuco: 26.9,
+    solfermig: 30.6,
     olare: 34,
     drika: 20,
     mudhut: 20,

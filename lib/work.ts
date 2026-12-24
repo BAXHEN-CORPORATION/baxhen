@@ -16,6 +16,21 @@ export const work = {
       en: "A badge on a conveyor belt and a bakery in motion bring Gilmara’s story to life. The edit pairs the interview with animation and Portuguese captions.",
     },
   },
+  solfermig: {
+    src: "/exemplos/solfermig-dois-tachos.mp4",
+    title: "Dois tachos · Solfermig",
+    name: "Dois tachos",
+    author: "Solfermig",
+    audio: "PT",
+    duration: "0:31",
+    service: "motion",
+    instagram: "",
+    category: { pt: "Animação de marca", en: "Brand animation" },
+    description: {
+      pt: "O pai jurava que havia dois tachos em casa. Um para a caldeirada de domingo e outro para a chuva. A Baxhen ofereceu à Solfermig esta animação passada em Setúbal.",
+      en: "Dad swore they had two pots. One for Sunday’s fish stew and one for the leaky roof. Set in Setúbal, this animated short was a gift from Baxhen to Solfermig.",
+    },
+  },
   olare: {
     src: "/exemplos/olare-setubal.mp4",
     title: "Não quero ir para a sopa! · Olaré",
@@ -277,6 +292,7 @@ export type Example = keyof typeof work;
 
 export const portfolioOrder: Record<Language, Example[]> = {
   pt: [
+    "solfermig",
     "olare",
     "drika",
     "pilates",
@@ -304,6 +320,7 @@ export const portfolioOrder: Record<Language, Example[]> = {
     "flowers",
     "episoden",
     "red",
+    "solfermig",
     "olare",
     "drika",
     "pilates",

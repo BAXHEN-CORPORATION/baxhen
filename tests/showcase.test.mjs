@@ -31,6 +31,7 @@ for (const language of ["pt", "en"]) {
         "acai",
         "dolphin",
         "pipo",
+        "solfermig",
         "olare",
         "drika",
         "mudhut",
