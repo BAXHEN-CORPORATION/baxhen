@@ -22,5 +22,6 @@ export default async function endpoint(request,context) {
     })
     return res.ok||res.status===303
   }
-  return handle(request,{store,send,phone:businessWhatsApp})
+  const waitUntil=context.waitUntil?.bind(context)
+  return handle(request,{store,send,phone:businessWhatsApp,waitUntil})
 }

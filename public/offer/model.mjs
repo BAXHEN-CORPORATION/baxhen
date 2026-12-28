@@ -54,17 +54,40 @@ export function insta(value){
   const v=value.trim().toLowerCase().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//,'').split(/[?#]/)[0].replace(/^@/,'').replace(/\/$/,'')
   return /^[a-z0-9_][a-z0-9_.]{0,29}$/.test(v)&&!v.includes('..')&&!v.endsWith('.')?v:''
 }
+// When a visitor supplies an international number it always overrides the
+// visible local prefix. Neither phone nor campaign language proves the market.
+export function localPrefix(value,lang){
+  const digits=value.replace(/[ ()\s.-]/g,'')
+  if(/^(\+|00|351\d{9}$|1\d{10}$)/.test(digits))return ''
+  return lang==='pt'?'+351':'+1'
+}
+function quickPhone(value,lang){
+  const number=localPrefix(value,lang)+value.replace(/[ ()\s.-]/g,'').replace(/^00/,'+')
+  const international=number.startsWith('+')?number:'+'+number
+  if(international.startsWith('+351')&&!/^\+351[1-9]\d{8}$/.test(international))return ''
+  if(international.startsWith('+1')&&!/^\+1[2-9]\d{9}$/.test(international))return ''
+  return international
+}
 export function clean(raw){
   const fail=field=>{throw Object.assign(new Error('Invalid field'),{field})}
   if(!raw||typeof raw!=='object'||raw.trap||!['pt','en'].includes(raw.lang))fail('form')
+  const quick=raw.flow==='quick'
   const d={lang:raw.lang}
   for(const [k,max] of Object.entries(fields)){
-    const value=raw[k]??''
+    const value=quick&&!['business','city','phone'].includes(k)?'':raw[k]??''
     if(typeof value!=='string'||value.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value))fail(k)
     d[k]=value.trim().replace(/\s+/g,' ')
   }
-  for(const key of ['business','city','country','name','focus']){
+  for(const key of quick?['business','city']:['business','city','country','name','focus']){
     if(normalize(d[key]).length<(key==='focus'?4:2))fail(key)
+  }
+  if(quick){
+    if(!/^[+\d ().-]+$/.test(d.phone))fail('phone')
+    d.phone=quickPhone(d.phone,d.lang)
+    if(!/^\+[1-9]\d{7,14}$/.test(d.phone))fail('phone')
+    if(raw.contact!==true)fail('contact')
+    return {...d,flow:'quick',video:null,site:null,pain:null,interest:null,
+      contact:true,consult:false,source:source(raw.source)}
   }
   if(!/^\+?[\d ()-]+$/.test(d.phone))fail('phone')
   d.phone=d.phone.replace(/[ ()-]/g,'').replace(/^00/,'+')
@@ -84,8 +107,11 @@ export function clean(raw){
   if(raw.contact!==true)fail('contact')
   d.contact=true
   d.consult=raw.consult===true
-  d.source=typeof raw.source==='string'&&/^[a-zA-Z0-9_.-]{1,60}$/.test(raw.source)?raw.source:'direct'
+  d.source=source(raw.source)
   return d
+}
+function source(value){
+  return typeof value==='string'&&/^[a-zA-Z0-9_.-]{1,60}$/.test(value)?value:'direct'
 }
 export function businessKeys(d){
   const city=normalize(d.city)
@@ -100,6 +126,7 @@ export function message(d,answer){
   const first=wait
     ?tx('Olá, Leo! Vi que as 100 vagas já foram preenchidas. Gostaria de receber o vídeo se surgir uma oportunidade.','Hi Leo! I saw that all 100 spots are taken. I’d still love a video if a spot opens up.')
     :tx('Olá, Leo! Fiz o pedido do vídeo de oferta para o meu negócio.','Hi Leo! I’ve requested a free video for my business.')
+  if(d.flow==='quick')return first+'\n'+d.business+' · '+d.city+'\nBaxhen #'+answer.id
   return [first,'#'+answer.id+' · '+d.name+' · '+d.business+' · '+d.city+', '+d.country,
     tx('Vídeo','Video')+' — '+choice('video')+' · '+d.focus,
     tx('Desafio','Challenge')+' — '+choice('pain'),
