@@ -1,4 +1,4 @@
-import {clean,localPrefix,message} from './model.mjs?v=4'
+import {clean,message} from './model.mjs?v=5'
 
 const el=id=>document.getElementById(id)
 const en=document.documentElement.lang==='en'
@@ -9,41 +9,102 @@ const api='/.netlify/functions/video-offer'
 const text=(id,pt,eng)=>{el(id).textContent=t(pt,eng)}
 const input=key=>form.elements.namedItem(key)
 const source=query.get('utm_content')||'direct'
-for(const a of document.querySelectorAll('nav a')){
-  if(a.lang===lang)a.setAttribute('aria-current','page')
-  const url=new URL(a.href)
-  for(const [key,value] of query){
-    if(/^utm_(source|medium|campaign|content|term)$/.test(key)&&/^[\w.-]{1,60}$/.test(value))url.searchParams.set(key,value)
-  }
-  a.href=url.href
-}
 text('label','100 vídeos · 1 por negócio','100 videos · 1 per business')
 el('headline').innerHTML=t('Um vídeo <em>grátis</em> para o seu negócio.','A <em>free video</em> for your business.')
 text('promise','Sou o Leo, da Baxhen. Crio o seu Reel e entrego pelo WhatsApp.','I’m Leo from Baxhen. I’ll create your Reel and deliver it on WhatsApp.')
 text('ticker','VÍDEOS','VIDEOS')
-text('work','Ver vídeos da Baxhen ↗','See videos by Baxhen ↗')
-el('work').href='https://www.baxhen.com/portfolio?lang='+lang
+const film=el('film')
+const clip=t('/exemplos/olare-setubal','/offer/potjudice')
+const local=location.hostname==='127.0.0.1'||location.hostname==='localhost'
+const base=local&&!document.documentElement.hasAttribute('data-local-media')?'https://www.baxhen.com':''
+const asset=base+clip
+text('claim-label','Quero resgatar o meu ticket','Claim my ticket')
+text('claim-note','A seguir, um exemplo com som · 34 s','Up next, a sample with sound · 40 sec')
+text('sample-credit','Olaré · Setúbal · 34 s','The Kiln Rooms · 40 sec')
+text('sample-heading','Veja o que posso criar para o seu negócio.','Here’s what I can make for your business.')
+text('choose-label','Quero um vídeo como este','I want a video like this')
+text('signup-heading','Vamos criar o seu vídeo?','Let’s make your video.')
+text('back','← Voltar','← Back')
+
+function watch(){
+  if(!film.hasAttribute('src')){
+    film.poster=asset+'.webp'
+    film.src=asset+'.mobile.mp4'
+    if(!base){
+      const captions=document.createElement('track')
+      captions.kind='captions'
+      captions.srclang=t('pt-PT','en')
+      captions.label=t('Português','English')
+      captions.src=asset+'.vtt'
+      film.append(captions)
+    }
+  }
+  if(film.ended)film.currentTime=0
+  film.play().catch(()=>{
+    if(!film.error&&!el('sample').hidden&&film.paused){
+      text('playback','Toque no vídeo para o ver com som.','Tap the video to play with sound.')
+      el('playback').hidden=false
+    }
+  })
+}
+film.addEventListener('playing',()=>{el('playback').hidden=true})
+film.addEventListener('error',()=>{
+  text('playback','O exemplo não carregou. Pode continuar com o pedido.','The sample could not load. You can still continue.')
+  el('playback').hidden=false
+})
+function show(view,play=false){
+  if(view!=='sample')film.pause()
+  for(const name of ['ticket','sample','signup'])el(name).hidden=view!==name
+  document.body.dataset.view=view
+  el('back').hidden=view==='ticket'||form.hidden
+  if(play)watch()
+  const heading=view==='ticket'?'headline':view+'-heading'
+  el(heading).focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
+function advance(view){
+  try{history.pushState({motion100:view},'',location.href)}catch{/* Use the in-page back button. */}
+  show(view,view==='sample')
+}
+el('claim').onclick=()=>advance('sample')
+el('choose').onclick=()=>advance('signup')
+el('back').onclick=()=>{
+  if(busy)return
+  if(history.state?.motion100===document.body.dataset.view)history.back()
+  else show(document.body.dataset.view==='signup'?'sample':'ticket')
+}
+window.addEventListener('popstate',e=>{
+  if(form.hidden||busy)return
+  show(['sample','signup'].includes(e.state?.motion100)?e.state.motion100:'ticket')
+})
+window.addEventListener('pagehide',()=>film.pause())
+document.addEventListener('visibilitychange',()=>{if(document.hidden)film.pause()})
+
+// Only this random retry key persists. Do not retain form contents in the browser.
+function requestKey(){
+  const key='baxhen.motion100.attempt'
+  try{
+    const previous=sessionStorage.getItem(key)
+    if(/^[a-f0-9]{32}$/.test(previous))return previous
+  }catch{/* Storage is optional in embedded browsers. */}
+  const value=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+  try{sessionStorage.setItem(key,value)}catch{/* In-memory retries still work. */}
+  return value
+}
+const attempt=requestKey()
 text('business-label','Nome do negócio','Business name')
 text('city-label','Cidade','City')
-text('phone-label','O seu WhatsApp','Your WhatsApp number')
+text('social-label','Instagram do negócio','Business Instagram')
 input('business').placeholder=t('Ex. Café da Praça','e.g. Main Street Coffee')
 input('city').placeholder=t(source==='lisboa'?'Lisboa':'Setúbal',source==='california'?'San Diego':'Miami')
-input('phone').placeholder=t('912 345 678','(415) 555-0123')
-function updatePhone(){
-  const prefix=localPrefix(input('phone').value,lang)
-  el('prefix').textContent=prefix
-  el('prefix').hidden=!prefix
-  text('dial-hint',prefix?'Outro país? Inclua o indicativo com +.':'Número com indicativo internacional.',
-    prefix?'Outside the US? Include + and your country code.':'Number with country code.')
-}
-updatePhone()
+input('social').placeholder=t('@cafedapraca','@mainstreetcoffee')
 text('consent','Represento este negócio e aceito o contacto por WhatsApp. Tenho 24 h a partir do primeiro pedido da Baxhen para enviar os materiais e validar o vídeo.','I represent this business and agree to WhatsApp contact. I have 24 hours from Baxhen’s first request to send materials and approve the video.')
 text('next','O pedido fica guardado. No WhatsApp, toque em Enviar.','We’ll save your request. Just tap Send in WhatsApp.')
 text('details-label','Condições e privacidade','Terms and privacy')
 text('terms','Os primeiros 100 negócios com pedido válido recebem um vídeo cada, por ordem de inscrição, entre todos os países e idiomas. A inscrição e a lista de espera não iniciam o prazo. As 24 horas são seguidas e começam com o primeiro pedido de informações da Baxhen no WhatsApp. Se não enviar o material e validar a prévia a tempo, a vaga passa ao próximo negócio. Não é preciso comprar nada. Após a entrega, a avaliação, o depoimento e a indicação são opcionais. A divulgação exige autorização separada.',
   'The first 100 businesses with valid requests across all countries and languages get one video each, in registration order. Signing up or joining the waiting list doesn’t start the clock. You have 24 consecutive hours after Baxhen first asks for information on WhatsApp to send materials and approve the preview. If you miss the deadline, the spot passes to the next business. No purchase is required. Feedback, testimonials and referrals after delivery are optional. Sharing a testimonial requires separate permission.')
-text('privacy','A Baxhen guarda o pedido na Netlify para gerir o vídeo e a fila de espera. A equipa pode receber os dados por email no Gmail. Mantemos os dados enquanto forem necessários para tratar o pedido e, se o autorizar, acompanhar o interesse nos nossos serviços. Propostas comerciais exigem a sua autorização separada. Ao continuar, o WhatsApp recebe o nome do negócio, a cidade e a referência do pedido para preparar a mensagem.',
-  'Baxhen stores your request with Netlify to manage the video and waiting list. Our team may receive the details via Gmail. We keep your details for as long as needed to handle your request and, if you opt in, follow up on your interest in our services. Service proposals require separate permission. When you continue, WhatsApp receives your business name, city and request ID to prepare the message.')
+text('privacy','A Baxhen guarda o pedido na Netlify para gerir o vídeo e a fila de espera. A equipa pode receber os dados por email no Gmail. Mantemos os dados enquanto forem necessários para tratar o pedido e, se o autorizar, acompanhar o interesse nos nossos serviços. Propostas comerciais exigem a sua autorização separada. Ao continuar, o WhatsApp recebe o nome do negócio, a cidade, o Instagram e a referência do pedido para preparar a mensagem.',
+  'Baxhen stores your request with Netlify to manage the video and waiting list. Our team may receive the details via Gmail. We keep your details for as long as needed to handle your request and, if you opt in, follow up on your interest in our services. Service proposals require separate permission. When you continue, WhatsApp receives your business name, city, Instagram handle and request ID to prepare the message.')
 text('rights','Para consultar, corrigir, retirar a autorização ou apagar os seus dados, escreva para','For access, corrections, withdrawal or deletion, email')
 
 let ready=false,busy=false,full=false,demo=false,review=false
@@ -61,7 +122,7 @@ function error(msg){
 const tips={
   business:t('Indique o nome do negócio.','Enter your business name.'),
   city:t('Indique a cidade do negócio.','Enter your business city.'),
-  phone:t('Confirme o número. Fora de Portugal, inclua + e o indicativo.','Check your number. Outside the US, include + and your country code.'),
+  social:t('Indique o @ ou o link do perfil de Instagram do negócio.','Enter an Instagram handle or profile link.'),
   contact:t('Confirme que representa o negócio e aceita estas condições.','Confirm that you represent this business and agree to the terms.')
 }
 function fail(field){
@@ -72,13 +133,11 @@ function fail(field){
   input(field).focus()
 }
 form.addEventListener('input',e=>{
-  if(e.target===input('phone'))updatePhone()
   if(e.target.hasAttribute('aria-invalid')){
     e.target.removeAttribute('aria-invalid')
     el('error').hidden=true
   }
 })
-window.addEventListener('pageshow',updatePhone)
 function whatsapp(phone,body){
   if(!/^[1-9]\d{7,14}$/.test(phone)||!body)throw Error('Missing destination')
   return 'https://wa.me/'+phone+'?text='+encodeURIComponent(body)
@@ -87,6 +146,8 @@ function result(r){
   const wait=r.status==='wait',box=el('result')
   const url=r.preview?null:whatsapp(r.phone,r.text)
   form.hidden=true
+  el('back').hidden=true
+  el('signup-heading').hidden=true
   el('waiting').hidden=true
   box.hidden=false
   const add=(tag,txt,cls='')=>{
@@ -128,10 +189,10 @@ function result(r){
 }
 form.onsubmit=async e=>{
   e.preventDefault()
-  if(!ready||busy)return
+  if(!ready||busy||form.hidden||el('signup').hidden)return
   el('error').hidden=true
   const data=Object.fromEntries(new FormData(form))
-  Object.assign(data,{lang,flow:'quick',contact:input('contact').checked,source})
+  Object.assign(data,{lang,flow:'instagram',attempt,contact:input('contact').checked,source})
   let valid
   try{valid=clean(data)}catch(e){return fail(e.field)}
   if(review){
@@ -145,7 +206,8 @@ form.onsubmit=async e=>{
     if(res.status===409){
       error(t('Já há um pedido para este negócio. ','This business already has a request. '))
       const link=document.createElement('a')
-      link.href=whatsapp((await res.json()).phone,t('Olá, Leo! Pode ajudar-me a verificar o meu pedido do vídeo de oferta?','Hi Leo! Could you check my free video request?'))
+      const check=t('Olá, Leo! Pode ajudar-me a verificar o meu pedido do vídeo de oferta?','Hi Leo! Could you check my free video request?')
+      link.href=whatsapp((await res.json()).phone,check+'\n'+valid.business+' · '+valid.city+' · '+valid.social)
       link.textContent=t('Verificar no WhatsApp','Check on WhatsApp')
       el('error').append(link)
       return
@@ -171,6 +233,11 @@ try{
     text('preview','TESTE','TEST')
     text('next','Simulação com dados fictícios. Não envia mensagens.','Use sample data. This simulation sends no messages.')
   }
+  if(full){
+    text('claim-label','Ver exemplo e lista de espera','See sample and waitlist')
+    text('choose-label','Quero entrar na lista de espera','Join the waiting list')
+    text('signup-heading','Lista de espera','Waiting list')
+  }
   if(full||review){
     el('waiting').hidden=false
     if(full)text('waiting','As 100 vagas estão preenchidas. Pode entrar na lista de espera, sem garantia de oferta.','All 100 spots are taken. You can join the waiting list. A free video isn’t guaranteed.')
@@ -184,4 +251,6 @@ try{
   reload.href=location.href
   reload.textContent=t('Tentar novamente','Try again')
   el('error').append(reload)
+  el('waiting').hidden=false
+  text('waiting','Inscrições indisponíveis de momento.','Requests are currently unavailable.')
 }

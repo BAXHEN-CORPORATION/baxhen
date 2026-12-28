@@ -71,10 +71,12 @@ function quickPhone(value,lang){
 export function clean(raw){
   const fail=field=>{throw Object.assign(new Error('Invalid field'),{field})}
   if(!raw||typeof raw!=='object'||raw.trap||!['pt','en'].includes(raw.lang))fail('form')
-  const quick=raw.flow==='quick'
+  const instagram=raw.flow==='instagram'
+  const quick=instagram||raw.flow==='quick'
   const d={lang:raw.lang}
   for(const [k,max] of Object.entries(fields)){
-    const value=quick&&!['business','city','phone'].includes(k)?'':raw[k]??''
+    if(instagram&&k==='phone')continue
+    const value=quick&&!['business','city',instagram?'social':'phone'].includes(k)?'':raw[k]??''
     if(typeof value!=='string'||value.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value))fail(k)
     d[k]=value.trim().replace(/\s+/g,' ')
   }
@@ -82,11 +84,17 @@ export function clean(raw){
     if(normalize(d[key]).length<(key==='focus'?4:2))fail(key)
   }
   if(quick){
-    if(!/^[+\d ().-]+$/.test(d.phone))fail('phone')
-    d.phone=quickPhone(d.phone,d.lang)
-    if(!/^\+[1-9]\d{7,14}$/.test(d.phone))fail('phone')
+    if(instagram){
+      const handle=insta(d.social)
+      if(!handle||['p','reel','reels','stories','explore','direct','accounts','share'].includes(handle))fail('social')
+      d.social='@'+handle
+    }else{
+      if(!/^[+\d ().-]+$/.test(d.phone))fail('phone')
+      d.phone=quickPhone(d.phone,d.lang)
+      if(!/^\+[1-9]\d{7,14}$/.test(d.phone))fail('phone')
+    }
     if(raw.contact!==true)fail('contact')
-    return {...d,flow:'quick',video:null,site:null,pain:null,interest:null,
+    return {...d,flow:raw.flow,video:null,site:null,pain:null,interest:null,
       contact:true,consult:false,source:source(raw.source)}
   }
   if(!/^\+?[\d ()-]+$/.test(d.phone))fail('phone')
@@ -126,6 +134,7 @@ export function message(d,answer){
   const first=wait
     ?tx('Olá, Leo! Vi que as 100 vagas já foram preenchidas. Gostaria de receber o vídeo se surgir uma oportunidade.','Hi Leo! I saw that all 100 spots are taken. I’d still love a video if a spot opens up.')
     :tx('Olá, Leo! Fiz o pedido do vídeo de oferta para o meu negócio.','Hi Leo! I’ve requested a free video for my business.')
+  if(d.flow==='instagram')return first+'\n'+d.business+' · '+d.city+'\nInstagram '+d.social+'\nBaxhen #'+answer.id
   if(d.flow==='quick')return first+'\n'+d.business+' · '+d.city+'\nBaxhen #'+answer.id
   return [first,'#'+answer.id+' · '+d.name+' · '+d.business+' · '+d.city+', '+d.country,
     tx('Vídeo','Video')+' — '+choice('video')+' · '+d.focus,
