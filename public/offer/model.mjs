@@ -54,6 +54,33 @@ export function insta(value){
   const v=value.trim().toLowerCase().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//,'').split(/[?#]/)[0].replace(/^@/,'').replace(/\/$/,'')
   return /^[a-z0-9_][a-z0-9_.]{0,29}$/.test(v)&&!v.includes('..')&&!v.endsWith('.')?v:''
 }
+// A leading @ always identifies Instagram. A bare domain is a website,
+// so a handle containing dots can be entered unambiguously with @.
+function profile(value){
+  const instagramLink=/^(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com(?:[/?#]|$)/i.test(value)
+  if(instagramLink||value.startsWith('@')||!value.includes('.')){
+    let name=value
+    if(instagramLink){
+      const match=value.match(/^(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com\/([^/?#]+)\/?(?:[?#]\S*)?$/i)
+      if(!match)return null
+      name=match[1]
+    }else if(!/^@?[\w.]+$/.test(value))return null
+    const handle=insta(name)
+    if(!handle||['p','reel','reels','stories','explore','direct','accounts','share'].includes(handle))return null
+    return {social:'@'+handle,url:''}
+  }
+  if(!webUrl(value)||/[\s\\<>]/.test(value))return null
+  const address=/^https?:\/\//i.test(value)?value:'https://'+value
+  if(!/^https?:\/\/[^/?#@]+(?:[/?#]|$)/i.test(address))return null
+  const u=new URL(address)
+  const host=u.hostname.replace(/^www\./,'')
+  if(!host.includes('.')||host.length>253||/(^|\.)instagram\.com$/.test(host))return null
+  if(!host.split('.').every(part=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(part)))return null
+  if(!/\.(?:[a-z]{2,63}|xn--[a-z0-9-]+)$/.test(host))return null
+  const url=u.href===u.origin+'/'?u.origin:u.href
+  if(url.length>fields.url)return null
+  return {social:'',url}
+}
 // When a visitor supplies an international number it always overrides the
 // visible local prefix. Neither phone nor campaign language proves the market.
 export function localPrefix(value,lang){
@@ -71,20 +98,25 @@ function quickPhone(value,lang){
 export function clean(raw){
   const fail=field=>{throw Object.assign(new Error('Invalid field'),{field})}
   if(!raw||typeof raw!=='object'||raw.trap||!['pt','en'].includes(raw.lang))fail('form')
-  const instagram=raw.flow==='instagram'
-  const quick=instagram||raw.flow==='quick'
+  const byProfile=raw.flow==='profile'||raw.flow==='instagram'
+  const quick=byProfile||raw.flow==='quick'
   const d={lang:raw.lang}
   for(const [k,max] of Object.entries(fields)){
-    if(instagram&&k==='phone')continue
-    const value=quick&&!['business','city',instagram?'social':'phone'].includes(k)?'':raw[k]??''
-    if(typeof value!=='string'||value.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value))fail(k)
+    if(byProfile&&k==='phone')continue
+    const value=quick&&!['business','city',byProfile?'social':'phone'].includes(k)?'':raw[k]??''
+    const limit=raw.flow==='profile'&&k==='social'?fields.url:max
+    if(typeof value!=='string'||value.length>limit||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value))fail(k)
     d[k]=value.trim().replace(/\s+/g,' ')
   }
   for(const key of quick?['business','city']:['business','city','country','name','focus']){
     if(normalize(d[key]).length<(key==='focus'?4:2))fail(key)
   }
   if(quick){
-    if(instagram){
+    if(raw.flow==='profile'){
+      const parsed=profile(d.social)
+      if(!parsed)fail('social')
+      Object.assign(d,parsed)
+    }else if(byProfile){
       const handle=insta(d.social)
       if(!handle||['p','reel','reels','stories','explore','direct','accounts','share'].includes(handle))fail('social')
       d.social='@'+handle
@@ -94,7 +126,7 @@ export function clean(raw){
       if(!/^\+[1-9]\d{7,14}$/.test(d.phone))fail('phone')
     }
     if(raw.contact!==true)fail('contact')
-    return {...d,flow:raw.flow,video:null,site:null,pain:null,interest:null,
+    return {...d,flow:raw.flow,video:null,site:d.url?'yes':null,pain:null,interest:null,
       contact:true,consult:false,source:source(raw.source)}
   }
   if(!/^\+?[\d ()-]+$/.test(d.phone))fail('phone')
@@ -134,7 +166,10 @@ export function message(d,answer){
   const first=wait
     ?tx('Olá, Leo! Vi que as 100 vagas já foram preenchidas. Gostaria de receber o vídeo se surgir uma oportunidade.','Hi Leo! I saw that all 100 spots are taken. I’d still love a video if a spot opens up.')
     :tx('Olá, Leo! Fiz o pedido do vídeo de oferta para o meu negócio.','Hi Leo! I’ve requested a free video for my business.')
-  if(d.flow==='instagram')return first+'\n'+d.business+' · '+d.city+'\nInstagram '+d.social+'\nBaxhen #'+answer.id
+  if(d.flow==='profile'||d.flow==='instagram'){
+    const reference=d.url?tx('Site ','Website ')+d.url:'Instagram '+d.social
+    return first+'\n'+d.business+' · '+d.city+'\n'+reference+'\nBaxhen #'+answer.id
+  }
   if(d.flow==='quick')return first+'\n'+d.business+' · '+d.city+'\nBaxhen #'+answer.id
   return [first,'#'+answer.id+' · '+d.name+' · '+d.business+' · '+d.city+', '+d.country,
     tx('Vídeo','Video')+' — '+choice('video')+' · '+d.focus,

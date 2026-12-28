@@ -1,4 +1,4 @@
-import {clean,message} from './model.mjs?v=5'
+import {clean,message} from './model.mjs?v=6'
 
 const el=id=>document.getElementById(id)
 const en=document.documentElement.lang==='en'
@@ -94,17 +94,17 @@ function requestKey(){
 const attempt=requestKey()
 text('business-label','Nome do negócio','Business name')
 text('city-label','Cidade','City')
-text('social-label','Instagram do negócio','Business Instagram')
+text('social-label','Instagram ou site do negócio','Business Instagram or website')
 input('business').placeholder=t('Ex. Café da Praça','e.g. Main Street Coffee')
 input('city').placeholder=t(source==='lisboa'?'Lisboa':'Setúbal',source==='california'?'San Diego':'Miami')
-input('social').placeholder=t('@cafedapraca','@mainstreetcoffee')
+input('social').placeholder=t('@negocio ou negocio.pt','@business or business.com')
 text('consent','Represento este negócio e aceito o contacto por WhatsApp. Tenho 24 h a partir do primeiro pedido da Baxhen para enviar os materiais e validar o vídeo.','I represent this business and agree to WhatsApp contact. I have 24 hours from Baxhen’s first request to send materials and approve the video.')
 text('next','O pedido fica guardado. No WhatsApp, toque em Enviar.','We’ll save your request. Just tap Send in WhatsApp.')
 text('details-label','Condições e privacidade','Terms and privacy')
 text('terms','Os primeiros 100 negócios com pedido válido recebem um vídeo cada, por ordem de inscrição, entre todos os países e idiomas. A inscrição e a lista de espera não iniciam o prazo. As 24 horas são seguidas e começam com o primeiro pedido de informações da Baxhen no WhatsApp. Se não enviar o material e validar a prévia a tempo, a vaga passa ao próximo negócio. Não é preciso comprar nada. Após a entrega, a avaliação, o depoimento e a indicação são opcionais. A divulgação exige autorização separada.',
   'The first 100 businesses with valid requests across all countries and languages get one video each, in registration order. Signing up or joining the waiting list doesn’t start the clock. You have 24 consecutive hours after Baxhen first asks for information on WhatsApp to send materials and approve the preview. If you miss the deadline, the spot passes to the next business. No purchase is required. Feedback, testimonials and referrals after delivery are optional. Sharing a testimonial requires separate permission.')
-text('privacy','A Baxhen guarda o pedido na Netlify para gerir o vídeo e a fila de espera. A equipa pode receber os dados por email no Gmail. Mantemos os dados enquanto forem necessários para tratar o pedido e, se o autorizar, acompanhar o interesse nos nossos serviços. Propostas comerciais exigem a sua autorização separada. Ao continuar, o WhatsApp recebe o nome do negócio, a cidade, o Instagram e a referência do pedido para preparar a mensagem.',
-  'Baxhen stores your request with Netlify to manage the video and waiting list. Our team may receive the details via Gmail. We keep your details for as long as needed to handle your request and, if you opt in, follow up on your interest in our services. Service proposals require separate permission. When you continue, WhatsApp receives your business name, city, Instagram handle and request ID to prepare the message.')
+text('privacy','A Baxhen guarda o pedido na Netlify para gerir o vídeo e a fila de espera. A equipa pode receber os dados por email no Gmail. Mantemos os dados enquanto forem necessários para tratar o pedido e, se o autorizar, acompanhar o interesse nos nossos serviços. Propostas comerciais exigem a sua autorização separada. Ao continuar, o WhatsApp recebe o nome do negócio, a cidade, o Instagram ou site indicado e a referência do pedido para preparar a mensagem.',
+  'Baxhen stores your request with Netlify to manage the video and waiting list. Our team may receive the details via Gmail. We keep your details for as long as needed to handle your request and, if you opt in, follow up on your interest in our services. Service proposals require separate permission. When you continue, WhatsApp receives your business name, city, Instagram handle or website, and request ID to prepare the message.')
 text('rights','Para consultar, corrigir, retirar a autorização ou apagar os seus dados, escreva para','For access, corrections, withdrawal or deletion, email')
 
 let ready=false,busy=false,full=false,demo=false,review=false
@@ -122,7 +122,7 @@ function error(msg){
 const tips={
   business:t('Indique o nome do negócio.','Enter your business name.'),
   city:t('Indique a cidade do negócio.','Enter your business city.'),
-  social:t('Indique o @ ou o link do perfil de Instagram do negócio.','Enter an Instagram handle or profile link.'),
+  social:t('Indique o @ do Instagram ou o endereço do site. Basta um dos dois.','Enter your Instagram handle or website. Either one is enough.'),
   contact:t('Confirme que representa o negócio e aceita estas condições.','Confirm that you represent this business and agree to the terms.')
 }
 function fail(field){
@@ -192,7 +192,7 @@ form.onsubmit=async e=>{
   if(!ready||busy||form.hidden||el('signup').hidden)return
   el('error').hidden=true
   const data=Object.fromEntries(new FormData(form))
-  Object.assign(data,{lang,flow:'instagram',attempt,contact:input('contact').checked,source})
+  Object.assign(data,{lang,flow:'profile',attempt,contact:input('contact').checked,source})
   let valid
   try{valid=clean(data)}catch(e){return fail(e.field)}
   if(review){
@@ -207,7 +207,7 @@ form.onsubmit=async e=>{
       error(t('Já há um pedido para este negócio. ','This business already has a request. '))
       const link=document.createElement('a')
       const check=t('Olá, Leo! Pode ajudar-me a verificar o meu pedido do vídeo de oferta?','Hi Leo! Could you check my free video request?')
-      link.href=whatsapp((await res.json()).phone,check+'\n'+valid.business+' · '+valid.city+' · '+valid.social)
+      link.href=whatsapp((await res.json()).phone,check+'\n'+valid.business+' · '+valid.city+' · '+(valid.social||valid.url))
       link.textContent=t('Verificar no WhatsApp','Check on WhatsApp')
       el('error').append(link)
       return
