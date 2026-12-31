@@ -63,6 +63,13 @@ export default async function Home(props: Props) {
   return (
     <div className={styles.home} lang={language}>
       <QuoteProvider key={language} language={language}>
+        <a
+          className={styles.newYear}
+          href={pt ? "/primeiro-video?utm_content=home" : "/first-video?utm_content=home"}
+        >
+          {pt ? "Ano Novo · Primeiro vídeo por 10 €" : "New Year · Get your first video for €10"}
+          <span aria-hidden="true"> →</span>
+        </a>
         <div className={styles.intro}>
           <Navigation language={language} />
 

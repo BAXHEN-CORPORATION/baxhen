@@ -2,84 +2,19 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Um vídeo de oferta para o seu negócio · Baxhen</title>
+<title>Campanha encerrada · Baxhen</title>
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="/offer/style.css?v=5">
-<script type="module" src="/offer/form.mjs?v=6"></script>
+<meta name="theme-color" content="#091522">
+<link rel="icon" href="/favicon-32.png">
+<link rel="stylesheet" href="/start27/main.css">
+
 </head>
-<body data-view="ticket">
-<header><button type="button" class="back" id="back" hidden></button><div class="brand"><b>baxhen<span>.</span></b><small>CUT ENGINE</small></div><div id="preview" hidden>TEST</div></header>
-<main>
-<article class="ticket" id="ticket">
-  <div class="pitch"><div class="label" id="label"></div>
-  <h1 id="headline" tabindex="-1"></h1>
-  <p id="promise"></p></div>
-  <div class="art" aria-hidden="true">
-   <svg viewBox="0 0 420 203" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <pattern id="tile" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 0Q18 0 18 18Q18 0 36 0Q36 18 18 18Q36 18 36 36Q18 36 18 18Q18 36 0 36Q0 18 18 18Q0 18 0 0Z" fill="none" stroke="#42769a" stroke-width="1"/></pattern>
-      <path id="ticket-shape" d="M12 0H292Q304 0 304 12V54a13 13 0 0 0 0 26V122Q304 134 292 134H12Q0 134 0 122V80a13 13 0 0 0 0-26V12Q0 0 12 0Z"/>
-    </defs>
-    <rect x="0" y="12" width="420" height="176" rx="18" fill="url(#tile)" opacity=".55"/>
-    <g transform="translate(81 20) rotate(7 152 67)"><use href="#ticket-shape" fill="#287acf"/><line x1="221" y1="0" x2="221" y2="134" stroke="#0c253f" stroke-dasharray="4 4"/></g>
-    <g class="stub"><g transform="translate(43 39) rotate(-6 152 67)">
-      <use href="#ticket-shape" fill="#33ddfa"/>
-      <g fill="#071c33" font-family="Arial,sans-serif"><text x="21" y="27" font-size="12" font-weight="700" letter-spacing="2">BAXHEN FILMS</text>
-      <text x="18" y="101" font-size="63" font-weight="900" letter-spacing="-4">100</text>
-      <g transform="translate(172 79)"><circle r="31" fill="none" stroke="#071c33" stroke-width="2"/><path d="M-8 -14L14 0L-8 14Z"/></g>
-      <line x1="216" y1="0" x2="216" y2="134" stroke="#071c33" stroke-width="1.5" stroke-dasharray="4 4"/>
-      <g transform="translate(269 18) rotate(90)"><path d="M0 0H98" stroke="#071c33" stroke-width="24" stroke-dasharray="2 2 4 3 2 1 1 4 3 2 5 1"/><text id="ticker" x="0" y="31" font-size="11" font-weight="700" letter-spacing="2"></text></g></g>
-    </g></g>
-    <path d="M359 63l12-30m-2 42 25-18m-22 29 24-2" stroke="#ffca70" stroke-width="5" stroke-linecap="round"/>
-   </svg>
-  </div>
-
-  <div class="claim">
-    <button class="action" type="button" id="claim"><span id="claim-label"></span><span aria-hidden="true">→</span></button>
-    <p id="claim-note"></p>
-  </div>
-</article>
-<article class="sample" id="sample" hidden>
-  <div class="caption">
-    <p id="sample-credit"></p>
-    <h2 tabindex="-1" id="sample-heading"></h2>
-  </div>
-  <div class="screen">
-    <video id="film" controls playsinline preload="none" width="480" height="854" aria-labelledby="sample-credit sample-heading"></video>
-  </div>
-  <div class="continue">
-    <p id="playback" role="status" hidden></p>
-    <button class="action" type="button" id="choose"><span id="choose-label"></span><span aria-hidden="true">→</span></button>
-  </div>
-</article>
-<section id="signup" hidden>
-  <h2 tabindex="-1" id="signup-heading"></h2>
-  <form id="form" method="post" novalidate>
-    <label class="field"><span id="business-label"></span>
-      <input name="business" autocomplete="organization" required maxlength="70" enterkeyhint="next">
-    </label>
-    <label class="field"><span id="city-label"></span>
-      <input name="city" autocomplete="address-level2" required maxlength="65" enterkeyhint="next">
-    </label>
-    <label class="field"><span id="social-label"></span>
-      <input name="social" type="text" placeholder="@negocio ou negocio.pt" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" required maxlength="200" enterkeyhint="done">
-    </label>
-    <div class="trap" aria-hidden="true"><label>Company fax<input name="trap" tabindex="-1" autocomplete="off"></label></div>
-    <label class="check"><input name="contact" type="checkbox" required><span id="consent"></span></label>
-    <p role="alert" id="error" hidden></p>
-    <button class="action" id="submit" type="submit" disabled>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.3 20.2 2 22l1.6-5.3A10 10 0 1 1 7.3 20.2Z"/><path d="M8.2 7.5c-1.6 1.6-.3 4.1 1.8 6.2s4.8 3.3 6.3 1.8l.6-1-3-1.5-1.2 1.1a10 10 0 0 1-3-3.1l1-1.2-1.4-3Z" fill="currentColor" stroke-width="1"/></svg>
-      <span id="button-label"></span>
-    </button>
-    <p class="hint" id="next"></p>
-  </form>
-  <div id="result" hidden tabindex="-1" role="status"></div>
-  <details><summary id="details-label"></summary>
-    <p id="terms"></p><p id="privacy"></p><p><span id="rights"></span> <a href="mailto:baxhentech@gmail.com">baxhentech@gmail.com</a>.</p>
-  </details>
-</section>
-<div id="waiting" hidden role="status"></div>
-<noscript>Ative o JavaScript para fazer o pedido. Please enable JavaScript.</noscript>
-</main>
-
-</body></html>
+<body>
+<header><a class="brand" href="/" aria-label="Baxhen">baxhen<span>.</span></a><span class="year"><svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M11 1Q11 12 1 13Q11 13 11 25Q12 13 22 13Q12 12 11 1M22 0Q22 5 17 6Q22 6 22 11Q23 6 28 6Q22 5 22 0M22 17Q22 22 17 23Q22 23 22 28Q23 23 28 23Q22 22 22 17"/></svg>Ano Novo 2027</span></header>
+<main class="panel closed">
+<p class="eyebrow">Baxhen Motion 100</p>
+<h1>A campanha dos vídeos gratuitos terminou.</h1>
+<p>Se já fez o seu pedido, as condições originais mantêm-se. Pode continuar a conversa com a Baxhen no WhatsApp.</p>
+<p>Para novos clientes, a promoção de Ano Novo inclui um primeiro vídeo por 10 €.</p>
+<a class="cta" href="/primeiro-video">Ver a promoção de 10 € <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</main></body></html>

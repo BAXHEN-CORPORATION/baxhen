@@ -845,3 +845,19 @@
     gap: 12px;
   }
 }
+
+.home .newYear {
+  display: block;
+  background: #54e7eb;
+  color: #052331;
+  padding: 12px 10px;
+  min-height: 44px;
+  text-align: center;
+  font-size: clamp(14px, 2.8vw, 16px);
+  font-weight: 700;
+  text-decoration: none;
+}
+.home .newYear:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

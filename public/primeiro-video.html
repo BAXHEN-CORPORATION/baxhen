@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O seu primeiro vídeo por 10 € · Baxhen</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#091522">
+<link rel="icon" href="/favicon-32.png">
+<link rel="stylesheet" href="/start27/main.css">
+<script type="module" src="/start27/start.mjs"></script>
+</head>
+<body>
+<header><a class="brand" href="/" aria-label="Baxhen">baxhen<span>.</span></a><span class="year"><svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M11 1Q11 12 1 13Q11 13 11 25Q12 13 22 13Q12 12 11 1M22 0Q22 5 17 6Q22 6 22 11Q23 6 28 6Q22 5 22 0M22 17Q22 22 17 23Q22 23 22 28Q23 23 28 23Q22 22 22 17"/></svg>Ano Novo 2027</span></header>
+<main>
+<section id="offer">
+<div class="intro">
+<p class="eyebrow">Promoção de Ano Novo</p>
+<h1 tabindex="-1">O seu primeiro<br>vídeo por <em>10 €<svg aria-hidden="true" viewBox="0 0 155 17" fill="none" preserveAspectRatio="none"><path d="M3 13Q65 -2 151 7Q94 5 63 14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></em></h1>
+<p class="lede">Em 2027, dê mais visibilidade ao seu trabalho. Escolha o vídeo que faz sentido para si.</p>
+</div>
+<fieldset id="formats">
+<legend class="sr">Escolha o tipo de vídeo</legend>
+<div class="cards">
+<div class="card">
+<label>
+<input type="radio" name="service" value="promo" checked>
+<span class="still"><img src="/exemplos/olare-setubal.webp" width="480" height="854" alt=""><span class="tick" aria-hidden="true"></span></span>
+<span class="body"><small>Pequenos negócios</small><strong>Vídeo promocional</strong><span class="desc">Apresente o seu produto ou serviço com uma história animada.</span></span>
+</label>
+<button type="button" class="play" data-video="/exemplos/olare-setubal" data-credit="Olaré · Setúbal" aria-label="Ver exemplo · Olaré · Setúbal · 0:34"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8L3 15Z" fill="currentColor"/></svg> Ver · 0:34</button>
+</div>
+<div class="card">
+<label>
+<input type="radio" name="service" value="clip" >
+<span class="still"><img src="/exemplos/gilmara-numero-14.webp" width="480" height="854" alt=""><span class="tick" aria-hidden="true"></span></span>
+<span class="body"><small>Criadores de conteúdo</small><strong>Corte de vídeo</strong><span class="desc">Transforme uma live, um podcast ou um vídeo longo num Reel com legendas.</span></span>
+</label>
+<button type="button" class="play" data-video="/exemplos/gilmara-numero-14" data-credit="Gilmara · Da fábrica ao pão" aria-label="Ver exemplo · Gilmara · Da fábrica ao pão · 0:29"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8L3 15Z" fill="currentColor"/></svg> Ver · 0:29</button>
+</div>
+</div></fieldset>
+<div class="action">
+<button type="button" id="start" class="cta">Quero o meu vídeo por 10 € <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<p class="note">Pagamento e entrega pelo WhatsApp.<br>Um primeiro vídeo por cliente, sem mensalidade.</p>
+</div></section>
+<section class="panel" id="request" hidden>
+<button id="back" class="back" type="button">← Voltar</button>
+<p class="eyebrow" id="summary"></p>
+<h2 tabindex="-1">Vamos falar do seu vídeo?</h2>
+<p class="sub">Guardamos o pedido e abrimos uma mensagem no WhatsApp. Toque em Enviar para combinar os detalhes e o pagamento com o Leo.</p>
+<form id="lead" method="post">
+<label class="field"><span id="who">Nome do negócio</span><input name="business" required minlength="2" maxlength="70" enterkeyhint="next" autocomplete="organization"></label>
+<label class="field">Cidade<input name="city" required minlength="2" maxlength="65" enterkeyhint="next" autocomplete="address-level2"></label>
+<label class="field">Instagram ou site<input name="social" required maxlength="200" enterkeyhint="done" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="@perfil ou exemplo.pt"></label>
+<label class="trap" aria-hidden="true">Fax<input name="trap" tabindex="-1" autocomplete="off"></label>
+<label class="check"><input type="checkbox" name="contact" required><span>Aceito que a Baxhen me contacte pelo WhatsApp sobre este pedido.</span></label>
+<p id="error" role="alert" hidden></p>
+<button type="submit" class="cta" disabled>Continuar no WhatsApp <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<p class="note">Não há cobrança neste site.</p>
+</form>
+</section>
+<section class="panel" id="result" hidden aria-live="polite">
+<p id="ref" class="eyebrow"></p>
+<h2 tabindex="-1">Só falta enviar a mensagem.</h2>
+<p class="sub" id="endnote">O seu pedido foi guardado. Se o WhatsApp não abriu, use o botão abaixo. O pagamento é combinado diretamente com o Leo.</p>
+<a class="cta" id="whatsapp" rel="noreferrer">Abrir o WhatsApp <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</section>
+<noscript>Ative o JavaScript para fazer o pedido.</noscript>
+<details><summary>Condições e privacidade</summary>
+<p>Durante a promoção de Ano Novo, o primeiro vídeo custa 10 € por cliente. Escolha um corte ou um vídeo promocional. Confirmamos o pedido, os materiais e o prazo no WhatsApp antes do pagamento. Não introduza dados bancários neste formulário.</p>
+<p>A Baxhen guarda o pedido na Netlify e pode recebê-lo por email no Gmail. Mantemos os dados enquanto forem necessários para tratar o pedido. O WhatsApp recebe o nome, a cidade, o Instagram ou site, o tipo de vídeo, o preço e a referência para preparar a mensagem. O contacto para outros serviços exige autorização separada.</p>
+<p>Para consultar, corrigir, retirar a autorização ou apagar os seus dados, escreva para <a href="mailto:baxhentech@gmail.com">baxhentech@gmail.com</a>.</p>
+</details>
+</main>
+<dialog aria-labelledby="credit"><div class="movie"><div><strong id="credit"></strong><button id="close" type="button" aria-label="Fechar">×</button></div><video controls playsinline preload="none"></video><button class="cta" id="like" type="button">Quero um vídeo assim <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></dialog>
+</body></html>
