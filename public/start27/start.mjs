@@ -3,6 +3,7 @@ const en=document.documentElement.lang==='en'
 const t=(pt,eng)=>en?eng:pt
 const params=new URLSearchParams(location.search)
 const api='/.netlify/functions/first-video'
+const quotedCents=Number($('#lead').dataset.quotedCents)
 const form=$('#lead'),dialog=$('dialog'),film=$('video'),send=form.querySelector('button')
 const selected=()=>$('input[name=service]:checked')
 const service=()=>selected().closest('label').querySelector('strong').textContent
@@ -18,7 +19,7 @@ function show(which){
 if(params.get('type')==='clip')$('input[value=clip]').checked=true
 function request(){
   const creator=selected().value==='clip'
-  $('#summary').textContent=service()+t(' · 10 €',' · €10')
+  $('#summary').textContent=service()+t(' · '+quotedCents/100+' €',' · €'+quotedCents/100)
   $('#who').textContent=creator?t('Nome ou canal','Name or channel'):t('Nome do negócio','Business name')
   form.elements.business.autocomplete=creator?'name':'organization'
   $('#error').hidden=true
@@ -54,6 +55,7 @@ const problems={
   city:t('Indique a sua cidade.','Enter your city.'),
   social:t('Use um perfil de Instagram com @ ou o endereço do site.','Enter an Instagram @handle or a website address.'),
   contact:t('Confirme o contacto pelo WhatsApp.','Confirm contact on WhatsApp.'),
+  price:t('O preço mudou. Atualize a página antes de continuar.','The price changed. Refresh the page before continuing.'),
   conflict:t('Confirme os dados e tente novamente.','Check your details and try again.'),
   offline:t('O pedido não foi confirmado. Tente novamente ou escreva para baxhentech@gmail.com.','We could not confirm your request. Try again or email baxhentech@gmail.com.')
 }
@@ -75,7 +77,7 @@ form.onsubmit=async e=>{
   e.preventDefault()
   if(busy)return
   const payload={...Object.fromEntries(new FormData(form)),attempt,contact:form.elements.contact.checked,
-    campaign:'first-2027',service:selected().value,lang:t('pt','en'),source:params.get('utm_content')||'direct'}
+    campaign:'first-2027',quotedCents,service:selected().value,lang:t('pt','en'),source:params.get('utm_content')||'direct'}
   const tab=$('#back')
   busy=true;send.disabled=tab.disabled=true;$('#error').hidden=true
   const timer=new AbortController()
@@ -87,8 +89,8 @@ form.onsubmit=async e=>{
       if(data.error==='conflict'){attempt=makeKey();persist()}
       return err(data.error)
     }
-    if(!data.id||!data.text||!/^\d{8,15}$/.test(data.phone)||data.amountCents!==1000||data.currency!=='EUR')throw Error('response')
-    $('#ref').textContent='Baxhen #'+data.id
+    if(!data.id||!data.text||!/^\d{8,15}$/.test(data.phone)||!Number.isSafeInteger(data.amountCents)||data.amountCents<=0||data.amountCents>quotedCents||data.currency!=='EUR')throw Error('response')
+    $('#ref').textContent='Baxhen #'+data.id+t(' · '+data.amountCents/100+' €',' · €'+data.amountCents/100)
     const link='https://wa.me/'+data.phone+'?text='+encodeURIComponent(data.text)
     show($('#result'))
     if(preview){

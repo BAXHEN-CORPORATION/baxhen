@@ -67,7 +67,7 @@ export default async function Home(props: Props) {
           className={styles.newYear}
           href={pt ? "/primeiro-video?utm_content=home" : "/first-video?utm_content=home"}
         >
-          {pt ? "Ano Novo · Primeiro vídeo por 10 €" : "New Year · Get your first video for €10"}
+          {pt ? "Ano Novo · Primeiro vídeo por 17 €" : "New Year · Get your first video for €17"}
           <span aria-hidden="true"> →</span>
         </a>
         <div className={styles.intro}>
